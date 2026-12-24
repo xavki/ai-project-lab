@@ -1,0 +1,63 @@
+{
+  "project": "projecto_prueba",
+  "phase": "04-tareas-diarias-y-recordatorios",
+  "chars_per_token": 4.0,
+  "debug": {
+    "sample": "debug_sample_projecto_prueba.json",
+    "hypotheses_chars": 1328,
+    "verified_citations": 2,
+    "rejected_citations": 1,
+    "rejected_reasons": [
+      "file does not exist or is not readable (binary/protected)"
+    ]
+  },
+  "developer_user_message": {
+    "legacy": {
+      "without": {
+        "chars": 60063,
+        "estimated_context_tokens": 15016
+      },
+      "with_debug": {
+        "chars": 60063,
+        "estimated_context_tokens": 15016,
+        "delta_chars": 0
+      }
+    },
+    "hybrid": {
+      "without": {
+        "chars": 13753,
+        "estimated_context_tokens": 3438
+      },
+      "with_debug": {
+        "chars": 15083,
+        "estimated_context_tokens": 3771,
+        "delta_chars": 1330
+      }
+    }
+  },
+  "precheck": {
+    "sample": "precheck_sample_projecto_prueba.json",
+    "promoted_findings": [
+      {
+        "severity": "low",
+        "file": "app/repository.py",
+        "line": 71
+      }
+    ],
+    "unverified_signals": [
+      "quote does not appear in lines 12-12"
+    ],
+    "reviewer_section_chars": 740
+  },
+  "reviewer_user_message": {
+    "without": {
+      "chars": 49761,
+      "estimated_context_tokens": 12440
+    },
+    "with_signals": {
+      "chars": 50503,
+      "estimated_context_tokens": 12626,
+      "delta_chars": 742
+    }
+  }
+}

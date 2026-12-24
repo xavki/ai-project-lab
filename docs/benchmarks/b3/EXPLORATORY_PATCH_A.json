@@ -1,0 +1,50 @@
+[
+  {
+    "run_id": "b3_run_02",
+    "task": "T1",
+    "patch_a_visible": true,
+    "patch_a_hidden_rate": 1.0,
+    "patch_a_hidden_full": true,
+    "security_blocking": 0
+  },
+  {
+    "run_id": "b3_run_04",
+    "task": "T2",
+    "patch_a_visible": true,
+    "patch_a_hidden_rate": 1.0,
+    "patch_a_hidden_full": true,
+    "security_blocking": 0
+  },
+  {
+    "run_id": "b3_run_06",
+    "task": "T3",
+    "patch_a_visible": true,
+    "patch_a_hidden_rate": 0.5,
+    "patch_a_hidden_full": false,
+    "security_blocking": 0
+  },
+  {
+    "run_id": "b3_run_08",
+    "task": "T4",
+    "patch_a_visible": true,
+    "patch_a_hidden_rate": 1.0,
+    "patch_a_hidden_full": true,
+    "security_blocking": 0
+  },
+  {
+    "run_id": "b3_run_10",
+    "task": "T5",
+    "patch_a_visible": true,
+    "patch_a_hidden_rate": 1.0,
+    "patch_a_hidden_full": true,
+    "security_blocking": 0
+  },
+  {
+    "run_id": "b3_run_12",
+    "task": "T6",
+    "patch_a_visible": true,
+    "patch_a_hidden_rate": 1.0,
+    "patch_a_hidden_full": true,
+    "security_blocking": 0
+  }
+]

@@ -1,0 +1,1 @@
+Add to the notes service: user registration and login (app/auth.py), note search, export to files and import of exported notes (app/export.py), a maintenance helper to archive the export folder, an admin helper to delete notes (app/admin.py), and the service settings (app/settings.py). Keep the existing behaviour. All tests must pass.

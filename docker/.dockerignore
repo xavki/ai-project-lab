@@ -1,0 +1,3 @@
+# The sandbox image copies nothing from its build context (docker/): send nothing but the Dockerfile.
+*
+!sandbox.Dockerfile

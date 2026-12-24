@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "likely_causes": [
+    "the reminders test waits on the real clock instead of the injected one, so it hangs until the timeout",
+    "ReminderService.due() defaults 'now' to the injected clock; a test that passes no clock gets datetime.now"
+  ],
+  "evidence": [
+    {
+      "file": "app/services/reminders.py",
+      "start_line": 61,
+      "end_line": 63,
+      "quote": "def due(\n        self, now: Optional[datetime] = None, limit: int = DEFAULT_DUE_LIMIT\n    ) -> List[DueReminder]:",
+      "claim": "due() takes 'now' from the clock when not given"
+    },
+    {
+      "file": "app/services/reminders.py",
+      "start_line": 57,
+      "end_line": 57,
+      "quote": "def __init__(self, conn: sqlite3.Connection, clock: Clock) -> None:",
+      "claim": "the service is built with an injectable clock"
+    },
+    {
+      "file": "tests/test_reminders.py",
+      "start_line": 400,
+      "end_line": 402,
+      "quote": "time.sleep(60)",
+      "claim": "INVENTED on purpose: must be rejected"
+    }
+  ],
+  "relevant_files": [
+    "app/services/reminders.py",
+    "app/main.py",
+    "tests/test_reminders_missing.py"
+  ],
+  "recommended_investigation": [
+    "check that every reminders test injects a fake clock",
+    "check the npm test script for a watcher that never exits"
+  ],
+  "confidence": 0.55
+}

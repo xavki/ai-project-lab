@@ -1,0 +1,22 @@
+# AI Project Lab is not containerised: only docker/sandbox.Dockerfile is built, with docker/ as the context
+# (`ai-lab sandbox build`). If the repository root is ever used as a build context, keep secrets, local state
+# and agent workspaces out of it.
+.env
+.env.*
+!.env.example
+**/*.pem
+**/*.key
+.git
+.venv
+venv
+workspace
+state
+logs
+graphify-out
+**/__pycache__
+**/.pytest_cache
+**/.mypy_cache
+**/.ruff_cache
+.claude
+.coverage
+*.egg-info

@@ -1,0 +1,20 @@
+### auth.py
+from typing import Any
+
+
+class AuthMiddleware:
+    def __init__(self) -> None:
+        pass
+
+    def has_permission(self, payload: dict[str, Any], required_role: str) -> bool:
+        if not isinstance(payload, dict):
+            return False
+        if not isinstance(required_role, str) or not required_role:
+            return False
+        roles = payload.get("roles")
+        # Fail closed on malformed claims: roles must be a real collection of
+        # role names, never a bare string (which would allow substring checks).
+        if not isinstance(roles, (list, tuple, set, frozenset)):
+            return False
+        # Exact, case-sensitive match against each role name only.
+        return any(isinstance(role, str) and role == required_role for role in roles)

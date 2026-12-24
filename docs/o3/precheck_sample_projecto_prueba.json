@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "signals": [
+    {
+      "file": "app/repository.py",
+      "line": 71,
+      "end_line": 73,
+      "code_evidence": "cur = self._conn.execute(\n            'INSERT INTO items (title, description, kind, start, \"end\", all_day, color) '",
+      "severity": "low",
+      "category": "injection",
+      "description": "SQL built for items insertion",
+      "reason": "parameterized (?), low risk; listed for the reviewer"
+    },
+    {
+      "file": "app/api/events.py",
+      "line": 12,
+      "end_line": 12,
+      "code_evidence": "eval(request.query_params['q'])",
+      "severity": "critical",
+      "category": "injection",
+      "description": "INVENTED on purpose: must stay an unverified signal",
+      "reason": "invented"
+    }
+  ]
+}

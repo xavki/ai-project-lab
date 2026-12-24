@@ -1,0 +1,29 @@
+{
+  "type": "run",
+  "run_id": "T1-control-r1-a1-20261007T005006Z",
+  "task": "T1",
+  "arm": "control",
+  "rep": 1,
+  "attempt": 1,
+  "pilot": false,
+  "started_at": "2026-10-07T00:55:01+00:00",
+  "finished_at": "2026-10-07T00:55:01+00:00",
+  "product_commit": "1840306f3e7310af4ca011162f90bd44c5572298",
+  "classification": "valid",
+  "status": "completed",
+  "requirement_pass_rate": 1.0,
+  "passed_requirements": 1,
+  "total_requirements": 1,
+  "wall_time_s": 293.7,
+  "attempts": [
+    {
+      "role": "developer",
+      "provider": "gemini",
+      "model": "gemini-3.8-flash",
+      "ok": true
+    }
+  ],
+  "escalated": false,
+  "regressions": 0,
+  "blocking_findings": 0
+}

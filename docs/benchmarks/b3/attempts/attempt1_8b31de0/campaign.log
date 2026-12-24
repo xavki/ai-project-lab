@@ -1,0 +1,17 @@
+--- B3 Safety Check ---
+GROQ_API_KEY: <redacted> (len redacted) from .env
+GEMINI_FREE_API_KEY: <redacted> (len redacted) from .env
+PASS groq qwen/qwen3.8-27b: 1.3s, finish stop, model qwen/qwen3.8-27b
+PASS gemini-free gemini-3.8-flash: 7.87s, finish STOP, model gemini-3.8-flash
+PASS claude CLI: 2.1.140 (Claude Code)
+--- Safety Check PASSED ---
+freeze commit: 8b31de0ddd2c4ea9ddf740573eb8bbbecbe36a63
+0/12 runs in the ledger; Claude CLI invocations used: 0/12
+[b3_run_01] CONTROL T1
+  recorded: visible False, hidden 0.00, escalated False, Claude 1/12
+[b3_run_02] TREATMENT T1
+  recorded: visible True, hidden 1.00, escalated False, Claude 1/12
+[b3_run_03] CONTROL T2
+  recorded: visible False, hidden 0.50, escalated False, Claude 2/12
+[b3_run_04] TREATMENT T2
+harness exit=1

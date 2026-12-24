@@ -1,0 +1,26 @@
+### pricing.py
+from typing import Any
+
+VIP_DISCOUNT_RATE = 0.10
+
+
+class PricingEngine:
+    def calculate_price(
+        self,
+        item_cost: float,
+        tax_rate: float,
+        discount: float = 0.0,
+        tier: str = "standard",
+    ) -> dict[str, Any]:
+        discounted = item_cost - discount
+        # VIP discount applies pre-tax, to the price remaining after the explicit discount.
+        tier_discount = discounted * VIP_DISCOUNT_RATE if tier == "vip" else 0.0
+        net = discounted - tier_discount
+        tax = net * tax_rate
+        total = net + tax
+        return {
+            "net": round(net, 2),
+            "tax": round(tax, 2),
+            "total": round(total, 2),
+            "discount_applied": round(discount + tier_discount, 2),
+        }

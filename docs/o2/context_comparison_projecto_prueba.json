@@ -1,0 +1,62 @@
+{
+  "project": "projecto_prueba",
+  "phase": "04-tareas-diarias-y-recordatorios",
+  "chars_per_token": 4.0,
+  "research": {
+    "sample": "research_sample_projecto_prueba.json",
+    "notes_chars": 1862,
+    "verified_citations": 3,
+    "rejected_citations": 1,
+    "rejected_reasons": [
+      "line range 90-92 does not exist (79 lines)"
+    ],
+    "trimmed": [
+      "relevant_files: 1 path(s) that do not exist dropped"
+    ],
+    "research_max_chars": 4000
+  },
+  "summary": {
+    "context_chars": 1405,
+    "raw_history": {
+      "test_output_chars": 3529,
+      "phase_diff_chars": 42070,
+      "review_chars": 2,
+      "phase_log_chars": 42173
+    },
+    "raw_history_chars": 87774
+  },
+  "developer_user_message": {
+    "legacy": {
+      "without": {
+        "chars": 60063,
+        "estimated_context_tokens": 15016
+      },
+      "with_research": {
+        "chars": 60065,
+        "estimated_context_tokens": 15016,
+        "delta_chars": 2
+      },
+      "with_summary": {
+        "chars": 60065,
+        "estimated_context_tokens": 15016,
+        "delta_chars": 2
+      }
+    },
+    "hybrid": {
+      "without": {
+        "chars": 13753,
+        "estimated_context_tokens": 3438
+      },
+      "with_research": {
+        "chars": 15617,
+        "estimated_context_tokens": 3904,
+        "delta_chars": 1864
+      },
+      "with_summary": {
+        "chars": 15160,
+        "estimated_context_tokens": 3790,
+        "delta_chars": 1407
+      }
+    }
+  }
+}

@@ -1,0 +1,22 @@
+### migration.py
+from typing import Any
+
+
+ADDRESS_FIELDS = ("street", "city", "zipcode")
+
+
+def _is_missing(value: Any) -> bool:
+    return value is None or value == ""
+
+
+def migrate_user(flat_record: dict[str, Any]) -> dict[str, Any]:
+    address: dict[str, Any] | None = None
+    if not all(_is_missing(flat_record.get(field)) for field in ADDRESS_FIELDS):
+        address = {field: flat_record.get(field, "") for field in ADDRESS_FIELDS}
+
+    return {
+        "id": flat_record["id"],
+        "name": flat_record["name"],
+        "email": flat_record["email"],
+        "address": address,
+    }

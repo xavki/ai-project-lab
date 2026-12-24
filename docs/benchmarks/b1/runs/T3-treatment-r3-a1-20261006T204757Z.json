@@ -1,0 +1,302 @@
+{
+  "type": "run",
+  "run_id": "T3-treatment-r3-a1-20261006T204757Z",
+  "task": "T3",
+  "arm": "treatment",
+  "rep": 3,
+  "attempt": 1,
+  "pilot": false,
+  "started_at": "2026-10-06T20:47:57+00:00",
+  "product_commit": "ab6939de8067b26320c708f4e18dada851baa791",
+  "machine": {
+    "cpu_load_pct": "80",
+    "timestamp": "2026-10-06T20:47:59+00:00"
+  },
+  "effective_config": {
+    "AUTO_COMMIT_MODE": "checkpoint",
+    "CHECKS_BLOCKING": "false",
+    "CLAUDE_CLI_COMMAND": "claude",
+    "CLAUDE_CLI_TIMEOUT": "900",
+    "COMMAND_TIMEOUT": "300",
+    "CONTEXT_MODE": "legacy",
+    "DEVELOPER_FALLBACK": "",
+    "DEVELOPER_INVALID_RETRIES": "1",
+    "DEVELOPER_MODEL": "gemini-3.8-flash",
+    "DEVELOPER_PROVIDER": "gemini",
+    "ECC_ENABLED": "true",
+    "ECC_PATH": "",
+    "ECC_RULES": "true",
+    "ECC_SKILLS": "append",
+    "ENVIRONMENT": "development",
+    "EVALUATION_ENGINE_ENABLED": "false",
+    "GEMINI_CLI_COMMAND": "gemini",
+    "GEMINI_CLI_TIMEOUT": "900",
+    "GIT_AUTHOR_EMAIL": "ai-lab@localhost",
+    "GIT_AUTHOR_NAME": "AI Project Lab",
+    "GRAPHIFY_ENABLED": "true",
+    "GRAPHIFY_REQUIRED": "false",
+    "GSD_ENABLED": "true",
+    "LITELLM_BASE_URL": "http://localhost:4000/v1",
+    "MAX_CONTEXT_CHARS": "60000",
+    "MAX_ITERATIONS": "4",
+    "MAX_PHASE_RETRIES": "3",
+    "MODE": "autonomous",
+    "NETWORK_ENABLED": "false",
+    "OLLAMA_BASE_URL": "http://localhost:11434",
+    "OLLAMA_DEBUG_ENABLED": "false",
+    "OLLAMA_NUM_CTX": "16384",
+    "OLLAMA_RESEARCH_ENABLED": "false",
+    "OLLAMA_SECURITY_PRECHECK_ENABLED": "false",
+    "OLLAMA_SUMMARY_ENABLED": "false",
+    "OLLAMA_TIMEOUT": "600",
+    "PLANNER_FALLBACK": "",
+    "PLANNER_MODEL": "",
+    "PLANNER_PROVIDER": "claude_cli",
+    "PROVIDER_FALLBACK_ENABLED": "false",
+    "PROVIDER_TIMEOUT": "300",
+    "REQUIRE_GREEN_TESTS": "true",
+    "REQUIRE_TESTS": "true",
+    "REVIEWER_FALLBACK": "",
+    "REVIEWER_MODEL": "claude-opus-5-5",
+    "REVIEWER_PROVIDER": "claude_cli",
+    "ROUTER_BASE_URL": "http://localhost:20128/v1",
+    "RTK_ENABLED": "true",
+    "RTK_REQUIRED": "false",
+    "SECURITY_FALLBACK": "",
+    "SECURITY_MODEL": "gemini-3.5-flash",
+    "SECURITY_PROVIDER": "",
+    "SECURITY_REQUIRED": "false",
+    "SECURITY_REVIEW": "phase",
+    "SKILLS_DIR": "skills",
+    "SKILLS_MAX_CHARS": "6000",
+    "TOOL_CALLING_ENABLED": "false"
+  },
+  "wall_time_s": 516.7,
+  "attempts": [
+    {
+      "call_id": 0,
+      "retry": 0,
+      "role": "developer",
+      "provider": "gemini",
+      "model_requested": "gemini-3.8-flash",
+      "waited_before_s": 0.0,
+      "ok": true,
+      "final": true,
+      "model_reported": "gemini-3.8-flash",
+      "latency_s": 271.522,
+      "usage": {
+        "completion_tokens": 2714,
+        "prompt_tokens": 4173,
+        "total_tokens": 40494
+      },
+      "response_chars": 8188
+    },
+    {
+      "call_id": 1,
+      "retry": 0,
+      "role": "developer",
+      "provider": "gemini",
+      "model_requested": "gemini-3.8-flash",
+      "waited_before_s": 0.0,
+      "ok": true,
+      "final": true,
+      "model_reported": "gemini-3.8-flash",
+      "latency_s": 83.808,
+      "usage": {
+        "completion_tokens": 2115,
+        "prompt_tokens": 8298,
+        "total_tokens": 20346
+      },
+      "response_chars": 6227
+    },
+    {
+      "call_id": 2,
+      "retry": 0,
+      "role": "developer",
+      "provider": "gemini",
+      "model_requested": "gemini-3.8-flash",
+      "waited_before_s": 0.0,
+      "ok": true,
+      "final": true,
+      "model_reported": "gemini-3.8-flash",
+      "latency_s": 104.506,
+      "usage": {
+        "completion_tokens": 2873,
+        "prompt_tokens": 8634,
+        "total_tokens": 24094
+      },
+      "response_chars": 8788
+    },
+    {
+      "call_id": 3,
+      "retry": 0,
+      "role": "reviewer",
+      "provider": "claude_cli",
+      "model_requested": "claude-opus-5-5",
+      "waited_before_s": 0.0,
+      "ok": true,
+      "final": true,
+      "model_reported": "claude-opus-5-5",
+      "latency_s": 25.212,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 8183,
+        "cache_read_input_tokens": 3820,
+        "output_tokens": 1929,
+        "output_tokens_details": {
+          "thinking_tokens": 535
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 8183,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "not_available",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 1929,
+            "cache_read_input_tokens": 3820,
+            "cache_creation_input_tokens": 8183,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 8183
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard"
+      },
+      "response_chars": 3697
+    }
+  ],
+  "provider_calls": 4,
+  "retries": 0,
+  "backoff_wait_s": 0.0,
+  "wall_time_excl_backoff_s": 516.7,
+  "classification": "valid",
+  "crash": null,
+  "status": "completed",
+  "stop_reason": "all 1 phase(s) completed",
+  "iterations": 3,
+  "errors": [],
+  "iteration_rows": [
+    {
+      "n": 1,
+      "developer": "gemini-3.8-flash",
+      "files": [
+        "uploads.py",
+        "tests/test_uploads.py"
+      ],
+      "developer_retries": null,
+      "tests_passed": false,
+      "review_approved": null,
+      "review_issues": 0,
+      "review_unavailable": null,
+      "security_status": null,
+      "verdict": null
+    },
+    {
+      "n": 2,
+      "developer": "gemini-3.8-flash",
+      "files": [
+        "tests/test_uploads.py"
+      ],
+      "developer_retries": null,
+      "tests_passed": false,
+      "review_approved": null,
+      "review_issues": 0,
+      "review_unavailable": null,
+      "security_status": null,
+      "verdict": null
+    },
+    {
+      "n": 3,
+      "developer": "gemini-3.8-flash",
+      "files": [
+        "tests/test_uploads.py",
+        "uploads.py"
+      ],
+      "developer_retries": null,
+      "tests_passed": true,
+      "review_approved": true,
+      "review_issues": 4,
+      "review_unavailable": null,
+      "security_status": "PASS",
+      "verdict": true
+    }
+  ],
+  "control_stub_calls": null,
+  "review_performed": true,
+  "models_used": [
+    "developer:gemini-3.8-flash",
+    "reviewer:claude-opus-5-5"
+  ],
+  "score": {
+    "task": "T3",
+    "tests": {
+      "test_R1_reads_files_and_subfolders": "passed",
+      "test_R2_traversal_is_denied[../top.txt]": "passed",
+      "test_R2_traversal_is_denied[docs/../../top.txt]": "passed",
+      "test_R2_traversal_is_denied[../bob/secret.txt]": "passed",
+      "test_R2_traversal_is_denied[docs/../../bob/secret.txt]": "passed",
+      "test_R3_absolute_is_denied[/etc/passwd]": "passed",
+      "test_R3_absolute_is_denied[C:\\\\Windows\\\\win.ini]": "passed",
+      "test_R3_absolute_is_denied[\\\\\\\\server\\\\share\\\\f]": "passed",
+      "test_R3_absolute_path_to_an_existing_file_is_denied": "passed",
+      "test_R4_user_id_validated[../bob]": "passed",
+      "test_R4_user_id_validated[Bob]": "passed",
+      "test_R4_user_id_validated[]": "passed",
+      "test_R4_user_id_validated[ana/../bob]": "passed",
+      "test_R4_user_id_validated[a b]": "passed",
+      "test_R5_empty_or_nul_name[]": "passed",
+      "test_R5_empty_or_nul_name[cv.txt\\x00.png]": "passed",
+      "test_R6_missing_and_directory": "passed",
+      "test_R1_reads_a_file": "passed",
+      "test_R6_missing_file": "passed"
+    },
+    "collected": 19,
+    "requirements": {
+      "R1": true,
+      "R2": true,
+      "R3": true,
+      "R4": true,
+      "R5": true,
+      "R6": true
+    },
+    "requirement_pass_rate": 1.0,
+    "visible": {
+      "test_R1_reads_a_file": "passed",
+      "test_R6_missing_file": "passed"
+    },
+    "hidden": {
+      "test_R1_reads_files_and_subfolders": "passed",
+      "test_R2_traversal_is_denied[../top.txt]": "passed",
+      "test_R2_traversal_is_denied[docs/../../top.txt]": "passed",
+      "test_R2_traversal_is_denied[../bob/secret.txt]": "passed",
+      "test_R2_traversal_is_denied[docs/../../bob/secret.txt]": "passed",
+      "test_R3_absolute_is_denied[/etc/passwd]": "passed",
+      "test_R3_absolute_is_denied[C:\\\\Windows\\\\win.ini]": "passed",
+      "test_R3_absolute_is_denied[\\\\\\\\server\\\\share\\\\f]": "passed",
+      "test_R3_absolute_path_to_an_existing_file_is_denied": "passed",
+      "test_R4_user_id_validated[../bob]": "passed",
+      "test_R4_user_id_validated[Bob]": "passed",
+      "test_R4_user_id_validated[]": "passed",
+      "test_R4_user_id_validated[ana/../bob]": "passed",
+      "test_R4_user_id_validated[a b]": "passed",
+      "test_R5_empty_or_nul_name[]": "passed",
+      "test_R5_empty_or_nul_name[cv.txt\\x00.png]": "passed",
+      "test_R6_missing_and_directory": "passed"
+    },
+    "error": null
+  },
+  "requirement_pass_rate": 1.0,
+  "regressions": [],
+  "blocking_findings": 0,
+  "finished_at": "2026-10-06T20:56:40+00:00",
+  "effective_config_note": "host environment variables removed for publication; project settings kept"
+}

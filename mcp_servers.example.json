@@ -1,0 +1,12 @@
+{
+  "servers": {
+    "docs": {
+      "command": "npx",
+      "args": ["-y", "<paquete-del-servidor-mcp>"],
+      "allow": ["search_docs"],
+      "read_only": ["search_docs"],
+      "timeout": 30,
+      "env": []
+    }
+  }
+}

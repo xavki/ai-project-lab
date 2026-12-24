@@ -1,0 +1,36 @@
+{
+  "type": "run",
+  "run_id": "T4-treatment-r1-a1-20261007T005751Z",
+  "task": "T4",
+  "arm": "treatment",
+  "rep": 1,
+  "attempt": 1,
+  "pilot": false,
+  "started_at": "2026-10-07T00:58:06+00:00",
+  "finished_at": "2026-10-07T00:58:06+00:00",
+  "product_commit": "1840306f3e7310af4ca011162f90bd44c5572298",
+  "classification": "valid",
+  "status": "error",
+  "requirement_pass_rate": 0.0,
+  "passed_requirements": 0,
+  "total_requirements": 1,
+  "wall_time_s": 14.3,
+  "attempts": [
+    {
+      "role": "developer",
+      "provider": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "ok": true
+    },
+    {
+      "role": "developer",
+      "provider": "gemini",
+      "model": "gemini-3.8-flash",
+      "ok": true,
+      "escalated": true
+    }
+  ],
+  "escalated": true,
+  "regressions": 0,
+  "blocking_findings": 0
+}

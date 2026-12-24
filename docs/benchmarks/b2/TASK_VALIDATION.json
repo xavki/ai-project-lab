@@ -1,0 +1,32 @@
+{
+  "T1": {
+    "task": "T1",
+    "reference_passes_all": true,
+    "naive_passes_visible_fails_hidden": true
+  },
+  "T2": {
+    "task": "T2",
+    "reference_passes_all": true,
+    "naive_passes_visible_fails_hidden": true
+  },
+  "T3": {
+    "task": "T3",
+    "reference_passes_all": true,
+    "naive_passes_visible_fails_hidden": true
+  },
+  "T4": {
+    "task": "T4",
+    "reference_passes_all": true,
+    "naive_passes_visible_fails_hidden": true
+  },
+  "T5": {
+    "task": "T5",
+    "reference_passes_all": true,
+    "naive_passes_visible_fails_hidden": true
+  },
+  "T6": {
+    "task": "T6",
+    "reference_passes_all": true,
+    "naive_passes_visible_fails_hidden": true
+  }
+}

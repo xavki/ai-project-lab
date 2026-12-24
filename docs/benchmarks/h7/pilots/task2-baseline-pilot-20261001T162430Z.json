@@ -1,0 +1,177 @@
+{
+  "type": "run",
+  "run_id": "task2-baseline-pilot-20261001T162430Z",
+  "task": "task2",
+  "condition": "baseline",
+  "capability": null,
+  "kind": "pilot",
+  "retry_of": null,
+  "note": "",
+  "started_at": "2026-10-01T16:24:37+00:00",
+  "machine": {
+    "timestamp": "2026-10-01T16:24:30+00:00",
+    "cpu_load_pct": "54",
+    "ram_free_mb": 17853,
+    "ram_total_mb": 32621,
+    "gpu": {
+      "name": "NVIDIA GeForce RTX 4060",
+      "vram_free_mb": 6600,
+      "vram_used_mb": 1357,
+      "vram_total_mb": 8188,
+      "utilization_pct": 26
+    },
+    "heavy_processes": [
+      "wallpaper32"
+    ],
+    "ollama": {
+      "reachable": false,
+      "error": "<urlopen error [WinError 10061] No se puede establecer una conexión ya que el equipo de destino denegó expresamente dich"
+    }
+  },
+  "seeded_developer_replies": 1,
+  "ollama_warmup": null,
+  "ollama_num_ctx": "16384",
+  "max_phase_iterations": 4,
+  "duration_s": 105.9,
+  "finished_at": "2026-10-01T16:26:23+00:00",
+  "paid": {
+    "gemini": {
+      "calls": 2,
+      "input_tokens": 11633,
+      "output_tokens": 1015,
+      "cache_creation_tokens": 0,
+      "cache_read_tokens": 0,
+      "latency_s": 67.055,
+      "failures": 1
+    },
+    "claude_cli": {
+      "calls": 1,
+      "input_tokens": 2,
+      "output_tokens": 2590,
+      "cache_creation_tokens": 6343,
+      "cache_read_tokens": 4110,
+      "latency_s": 29.061,
+      "failures": 0
+    }
+  },
+  "local_ollama": {
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "latency_s": 0.0,
+    "failures": 0
+  },
+  "roles": {
+    "developer": {
+      "calls": 1,
+      "seeded": 1,
+      "failures": 0,
+      "input_tokens": 7521,
+      "output_tokens": 975,
+      "latency_s": 61.173,
+      "prompt_chars": 24292,
+      "providers": {
+        "gemini/gemini-3.5-flash": 1
+      }
+    },
+    "reviewer": {
+      "calls": 1,
+      "seeded": 0,
+      "failures": 0,
+      "input_tokens": 10455,
+      "output_tokens": 2590,
+      "latency_s": 29.061,
+      "prompt_chars": 22919,
+      "providers": {
+        "claude_cli/default": 1
+      }
+    },
+    "security": {
+      "calls": 1,
+      "seeded": 0,
+      "failures": 0,
+      "input_tokens": 4112,
+      "output_tokens": 40,
+      "latency_s": 5.882,
+      "prompt_chars": 12939,
+      "providers": {
+        "gemini/gemini-3.5-flash": 1
+      }
+    }
+  },
+  "fallbacks": [
+    {
+      "agent": "developer",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "fallback_index": 1
+    }
+  ],
+  "provider_failures": [
+    {
+      "agent": "developer",
+      "provider": "gemini",
+      "model": "gemini-3.8-flash",
+      "error": "ProviderError"
+    }
+  ],
+  "status": "completed",
+  "stop_reason": "all 1 phase(s) completed",
+  "iterations": 2,
+  "errors": [],
+  "iteration_rows": [
+    {
+      "n": 1,
+      "developer": "seed/seed",
+      "files": [
+        "scheduler.py"
+      ],
+      "context_chars": 10688,
+      "tests_passed": false,
+      "test_failures": 6,
+      "review_approved": null,
+      "review_score": null,
+      "security_blocking": null,
+      "security_sources": {},
+      "research": null,
+      "debug": null,
+      "summary": null,
+      "summary_context_chars": null,
+      "precheck": null
+    },
+    {
+      "n": 2,
+      "developer": "gemini/gemini-3.5-flash",
+      "files": [
+        "settings.py",
+        "tests/test_scheduler.py"
+      ],
+      "context_chars": 13614,
+      "tests_passed": true,
+      "test_failures": 0,
+      "review_approved": true,
+      "review_score": 8,
+      "security_blocking": 0,
+      "security_sources": {
+        "static": "PASS",
+        "secrets": "PASS",
+        "dependencies": "SKIPPED",
+        "ai": "PASS"
+      },
+      "research": null,
+      "debug": null,
+      "summary": null,
+      "summary_context_chars": null,
+      "precheck": null
+    }
+  ],
+  "iterations_until_green": 2,
+  "success": true,
+  "changed_files": [
+    ".graphifyignore",
+    "scheduler.py",
+    "settings.py",
+    "tests/test_scheduler.py"
+  ],
+  "classification": "pilot"
+}

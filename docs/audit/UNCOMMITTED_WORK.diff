@@ -1,0 +1,403 @@
+diff --git a/ai_lab/agents/__init__.py b/ai_lab/agents/__init__.py
+index f036314..2b67af9 100644
+--- a/ai_lab/agents/__init__.py
++++ b/ai_lab/agents/__init__.py
+@@ -1,10 +1,10 @@
+ from .base import LLM, Agent, extract_json, load_rules
+ from .developer import DeveloperAgent, DeveloperResult, FileChange, parse_developer_output
+ from .planner import PlannerAgent, PlanningInput, parse_plan
+-from .reviewer import ReviewerAgent, ReviewInput, ReviewIssue, ReviewResult, parse_review
++from .reviewer import NoReviewAgent, ReviewerAgent, ReviewInput, ReviewIssue, ReviewResult, parse_review
+ 
+ __all__ = [
+     "LLM", "Agent", "DeveloperAgent", "DeveloperResult", "FileChange", "PlannerAgent", "PlanningInput",
+-    "ReviewInput", "ReviewIssue", "ReviewResult", "ReviewerAgent", "extract_json", "load_rules",
++    "NoReviewAgent", "ReviewInput", "ReviewIssue", "ReviewResult", "ReviewerAgent", "extract_json", "load_rules",
+     "parse_developer_output", "parse_plan", "parse_review",
+ ]
+diff --git a/ai_lab/agents/reviewer.py b/ai_lab/agents/reviewer.py
+index 4b79b92..c030407 100644
+--- a/ai_lab/agents/reviewer.py
++++ b/ai_lab/agents/reviewer.py
+@@ -68,6 +68,7 @@ class ReviewResult:
+     # [{"id", "criterion", "met": True|False|None, "evidence"}]; "id" and "criterion" may be "" (legacy / v2)
+     criteria: list[dict] = field(default_factory=list)
+     schema_version: int | str | None = None  # review_schema_version as sent; None = legacy reply
++    performed: bool = True  # False: no AI review took place (REVIEWER_ENABLED=false); never counted as verification
+ 
+     def to_dict(self) -> dict:
+         return asdict(self)
+@@ -171,3 +172,24 @@ class ReviewerAgent(Agent):
+         result, response = await self._ask([{"role": "user", "content": prompt}], system, parse_review, json_mode=True)
+         result.provider, result.model = response.provider, response.model
+         return result
++
++
++class NoReviewAgent(ReviewerAgent):
++    """Stands in for the Reviewer when REVIEWER_ENABLED=false: no model is called and nothing is claimed.
++
++    It approves, with `performed=False`, so the decision rests on the deterministic checks that always run
++    (tests, security sources, unresolved patches). Acceptance criteria stay unassessed and the evaluation
++    reports the review as unavailable, never as PASS.
++    """
++
++    calls = 0
++
++    def __init__(self) -> None:
++        super().__init__(llm=None)  # type: ignore[arg-type]
++
++    async def run(self, context: ReviewInput) -> ReviewResult:  # noqa: ARG002
++        NoReviewAgent.calls += 1
++        return ReviewResult(
++            approved=True, score=None, performed=False, provider="none", model="deterministic",
++            summary="AI review disabled (REVIEWER_ENABLED=false): approved by the deterministic checks only "
++                    "(tests, security sources); acceptance criteria were not assessed by a reviewer.")
+diff --git a/ai_lab/cli.py b/ai_lab/cli.py
+index a8ff9ce..17d4841 100644
+--- a/ai_lab/cli.py
++++ b/ai_lab/cli.py
+@@ -140,7 +140,7 @@ def cmd_review(args: argparse.Namespace) -> int:
+     orch.prepare("manual_review")
+     orch.git.ensure_repo()
+     report = orch.tests.run()
+-    review = asyncio.run(orch.reviewer.run(ReviewInput(
++    review = asyncio.run(orch.ai_reviewer.run(ReviewInput(
+         goal, orch.redacted_diff(state.baseline_commit if state else None), report.summary(), report.output,
+         orch.workspace.list_files())))
+     print(json.dumps(review.to_dict(), indent=2, ensure_ascii=False))
+@@ -281,7 +281,10 @@ def cmd_doctor(args: argparse.Namespace) -> int:
+     from .providers import ProviderFactory
+     settings = _settings(args)
+     problems = 0
+-    print(f"AI Project Lab {__version__} | mode={settings.mode} | workspace={settings.workspace}")
++    print(f"AI Project Lab {__version__} | profile={settings.profile} | mode={settings.mode} | "
++          f"workspace={settings.workspace}")
++    print(f"AI reviewer: {'ENABLED' if settings.reviewer_enabled else 'disabled (deterministic checks decide)'} | "
++          f"provider fallbacks: {'on' if settings.fallback_enabled else 'off'}")
+     print(f"git: {'ok' if shutil.which('git') else 'MISSING'} | rtk: {RtkOptimizer(settings.rtk_enabled).status} | "
+           f"knowledge: {create_knowledge(settings, Workspace(settings.workspace)).status()} | "
+           f"planning: {'on' if settings.planning_enabled else 'off'}")
+@@ -305,6 +308,9 @@ def cmd_doctor(args: argparse.Namespace) -> int:
+ 
+     async def main() -> None:
+         for role in ROLES:
++            if role == "reviewer" and not settings.reviewer_enabled:
++                print(f"  {role:<12} disabled (REVIEWER_ENABLED=false)")
++                continue
+             try:
+                 cfg = settings.role(role)
+             except ConfigurationError:
+diff --git a/ai_lab/config.py b/ai_lab/config.py
+index 9d7ec46..e1eb60c 100644
+--- a/ai_lab/config.py
++++ b/ai_lab/config.py
+@@ -15,6 +15,16 @@ from .errors import ConfigurationError
+ ROLES = ("planner", "developer", "reviewer", "security")
+ MODES = ("interactive", "autonomous", "safe", "debug", "dry-run")
+ COMMIT_MODES = ("disabled", "checkpoint", "iteration", "final")
++PROFILES = ("premium", "legacy")
++# Defaults a profile supplies for keys the user did NOT set (.env, environment or overrides always win).
++# premium (default): Claude does every role, no fallbacks between providers, no AI Reviewer, no AI security agent.
++# legacy: the behaviour before profiles existed (Reviewer always required, fallbacks on, roles from .env).
++PROFILE_DEFAULTS: dict[str, dict[str, str]] = {
++    "premium": {"PLANNER_PROVIDER": "claude_cli", "DEVELOPER_PROVIDER": "claude_cli",
++                "REVIEWER_PROVIDER": "claude_cli", "PROVIDER_FALLBACK_ENABLED": "false",
++                "REVIEWER_ENABLED": "false"},
++    "legacy": {"PROVIDER_FALLBACK_ENABLED": "true", "REVIEWER_ENABLED": "true"},
++}
+ 
+ 
+ def parse_dotenv(path: Path) -> dict[str, str]:
+@@ -121,6 +131,8 @@ class Settings:
+     pre_iteration_dirty: str = "commit"   # uncommitted work at iteration start: commit | refuse
+     mcp_client_enabled: bool = False      # external MCP tools (mcp_servers.json)
+     mcp_server_allow_runs: bool = False   # MCP server: tools with effects/cost (start_run, approve...) are opt-in
++    profile: str = "premium"
++    reviewer_enabled: bool = False        # AI Reviewer in the loop (premium: off; deterministic checks decide)
+     _env: dict[str, str] = field(repr=False, default_factory=dict)
+ 
+     def get(self, key: str, default: str | None = None) -> str | None:
+@@ -149,6 +161,12 @@ def load_settings(root: Path | None = None, *, mode: str | None = None,
+     env = parse_dotenv(root / ".env")
+     env.update({k: v for k, v in os.environ.items()})
+     env.update(overrides or {})
++    profile = (env.get("PROFILE") or "premium").strip().lower()
++    if profile not in PROFILES:
++        raise ConfigurationError(f"PROFILE must be one of {PROFILES}, got {profile!r}")
++    for key, value in PROFILE_DEFAULTS[profile].items():
++        if env.get(key) in (None, ""):
++            env[key] = value
+ 
+     def get(key: str, default: str | None = None) -> str | None:
+         value = env.get(key)
+@@ -214,6 +232,8 @@ def load_settings(root: Path | None = None, *, mode: str | None = None,
+         pre_iteration_dirty=(get("PRE_ITERATION_DIRTY", "commit") or "commit").lower(),
+         mcp_client_enabled=_as_bool(get("MCP_CLIENT_ENABLED"), False),
+         mcp_server_allow_runs=_as_bool(get("MCP_SERVER_ALLOW_RUNS"), False),
++        profile=profile,
++        reviewer_enabled=_as_bool(get("REVIEWER_ENABLED"), False),
+         _env=env,
+     )
+     if settings.max_iterations < 1:
+diff --git a/ai_lab/orchestrator/loop.py b/ai_lab/orchestrator/loop.py
+index 93855b4..cf861a6 100644
+--- a/ai_lab/orchestrator/loop.py
++++ b/ai_lab/orchestrator/loop.py
+@@ -13,6 +13,7 @@ from typing import Any
+ from ..agents import (
+     DeveloperAgent,
+     DeveloperResult,
++    NoReviewAgent,
+     PlannerAgent,
+     PlanningInput,
+     ReviewerAgent,
+@@ -101,6 +102,7 @@ class Orchestrator:
+         self._developer = developer
+         self._reviewer = reviewer
+         self._security = security
++        self._no_review: NoReviewAgent | None = None
+         self._phase_baseline: str | None = None  # read by the git_diff tool
+         self.last_withheld: str | None = None  # where a secret blocked the last checkpoint
+         self._mcp: Any = None  # McpClient, created on first use
+@@ -229,13 +231,24 @@ class Orchestrator:
+         return False
+ 
+     @property
+-    def reviewer(self) -> ReviewerAgent:
++    def ai_reviewer(self) -> ReviewerAgent:
++        """The real AI Reviewer (used when REVIEWER_ENABLED=true, an injected one, or `ai-lab review`)."""
+         if self._reviewer is None:
+             s = self.settings
+             self._reviewer = ReviewerAgent(ProviderChain("reviewer", s, self.log),
+                                            load_rules(s.rules_dir, REVIEWER_RULES))
+         return self._wrap_injected(self._reviewer, "reviewer")
+ 
++    @property
++    def reviewer(self) -> ReviewerAgent:
++        """What the loop asks: the AI Reviewer only if it is enabled (or injected); otherwise a stand-in that calls
++        no model and never claims a verification (REVIEWER_ENABLED=false is the default)."""
++        if self.settings.reviewer_enabled or self._reviewer is not None:
++            return self.ai_reviewer
++        if self._no_review is None:
++            self._no_review = NoReviewAgent()
++        return self._no_review
++
+     @property
+     def security(self) -> SecurityAgent | None:
+         """Optional: None when no SECURITY_PROVIDER is configured (static scan still runs)."""
+@@ -508,7 +521,8 @@ class Orchestrator:
+                 continue
+ 
+             # 5. review (only this phase's diff)
+-            self._step(5, "reviewer is checking the work")
++            self._step(5, "reviewer is checking the work" if self.settings.reviewer_enabled or self._reviewer is not None
++                       else "AI review disabled (REVIEWER_ENABLED=false): deterministic checks decide")
+             self._precheck = await self._security_precheck(state, brief, record)
+             review: ReviewResult | None = None
+             reviewer_down = False
+@@ -526,9 +540,14 @@ class Orchestrator:
+                     self.log.event("review", "review_unavailable", agent="reviewer", result=kind,
+                                    error=str(exc)[:300])
+                 self.out(f"      reviewer unavailable ({kind}); security and evaluation still run")
+-            if review is not None:
++            if review is not None and not review.performed:
++                record["review"] = review.to_dict()
++                record["review_performed"] = False
++                self.log.event("review", "review_skipped", agent="reviewer", result="disabled")
++            elif review is not None:
+                 self._resolve_criteria(phase, review)
+                 record["review"] = review.to_dict()
++                record["review_performed"] = True
+                 self.log.event("review", "review_result", agent="reviewer", provider=review.provider,
+                                model=review.model, result=review.approved, score=review.score,
+                                summary=review.summary, issues=[asdict(i) for i in review.issues])
+@@ -636,8 +655,12 @@ class Orchestrator:
+                     review: ReviewResult | None) -> EvaluationReport:
+         s = self.settings
+         repo = self.git.is_repo()
++        performed = review is not None and review.performed
++        unavailable = (record.get("review_unavailable") or {}).get("kind", "")
++        if review is not None and not review.performed:
++            unavailable = "disabled (REVIEWER_ENABLED=false)"
+         return self.evaluator.evaluate(EvaluationInput(
+-            tests=report.to_dict(), review=review.to_dict() if review else None,
++            tests=report.to_dict(), review=review.to_dict() if performed and review else None,
+             acceptance_criteria=[{"id": cid, "text": text} for cid, text in phase.criteria()],
+             security=record.get("security"),
+             security_enabled=s.security_review == "phase", commit=record.get("commit"),
+@@ -645,7 +668,7 @@ class Orchestrator:
+             phase_changed_files=len(self.git.changed_files(state.phase_baseline)) if repo else None,
+             dry_run=s.mode == "dry-run",
+             unresolved_patches=[p["path"] for p in record.get("patches", []) if not p["ok"]],
+-            review_unavailable=(record.get("review_unavailable") or {}).get("kind", "")))
++            review_unavailable=unavailable))
+ 
+     def _record_evaluation(self, state: RunState, phase: Phase, record: dict, report: TestReport,
+                            review: ReviewResult | None) -> EvaluationReport:
+diff --git a/ai_lab/providers/claude_cli.py b/ai_lab/providers/claude_cli.py
+index 166a545..89529dd 100644
+--- a/ai_lab/providers/claude_cli.py
++++ b/ai_lab/providers/claude_cli.py
+@@ -11,34 +11,118 @@ from __future__ import annotations
+ import asyncio
+ import json
+ import os
+-import shutil
++import re
+ import subprocess
+ import tempfile
+ import time
++from dataclasses import dataclass
+ from pathlib import Path
+ 
+-from ..errors import ProviderAuthError, ProviderError, ProviderUnavailableError, RateLimitError
++from ..errors import ConfigurationError, ProviderAuthError, ProviderError, ProviderUnavailableError, RateLimitError
+ from .base import AIProvider, Message, ProviderResponse, render_transcript
+ 
+ _LIMIT_MARKERS = ("usage limit", "rate limit", "limit reached", "limit will reset", "quota")
+ _AUTH_MARKERS = ("not logged in", "please run /login", "invalid api key", "authentication")
+ 
+ 
++@dataclass(frozen=True)
++class ClaudeInstall:
++    path: str
++    version: str
++
++
++_VERSION = re.compile(r"(\d+\.\d+\.\d+)")
++_version_cache: dict[tuple[str, float], str] = {}
++# On Windows the npm shim `claude.cmd` only forwards to this executable: resolve the real one so the version and the
++# path that run are the ones we report (and so a `.cmd` wrapper never mangles a long prompt).
++_NPM_EXE = Path("node_modules") / "@anthropic-ai" / "claude-code" / "bin" / "claude.exe"
++
++
++def _executable_names(command: str) -> list[str]:
++    if os.name == "nt":  # only what Windows can launch: an extensionless npm shim is a shell script
++        if Path(command).suffix.lower() in (".exe", ".cmd", ".bat"):
++            return [command]
++        return [command + e.lower() for e in os.environ.get("PATHEXT", ".EXE;.CMD;.BAT").split(";") if e]
++    return [command]
++
++
++def claude_candidates(command: str = "claude") -> list[str]:
++    """Every distinct executable `command` can refer to: the path itself, or all matches on the PATH (in order)."""
++    if os.sep in command or "/" in command or Path(command).is_absolute():
++        names = [str(Path(command))]
++    else:
++        names = [str(Path(d) / n) for d in os.environ.get("PATH", "").split(os.pathsep) if d
++                 for n in _executable_names(command)]
++    found: list[str] = []
++    for name in names:
++        path = Path(name)
++        if not path.is_file() or (os.name != "nt" and not os.access(path, os.X_OK)):
++            continue
++        if path.suffix.lower() in (".cmd", ".bat") and (path.parent / _NPM_EXE).is_file():
++            path = path.parent / _NPM_EXE
++        real = str(path.resolve())
++        if real.lower() not in (f.lower() for f in found):
++            found.append(real)
++    return found
++
++
++def claude_version(path: str) -> str:
++    stamp = (path, Path(path).stat().st_mtime)
++    if stamp not in _version_cache:
++        try:
++            out = subprocess.run([path, "--version"], capture_output=True, text=True, timeout=60, check=False,
++                                 stdin=subprocess.DEVNULL).stdout
++        except (OSError, subprocess.TimeoutExpired) as exc:
++            raise ConfigurationError(f"claude_cli: cannot run '{path} --version': {exc}") from None
++        match = _VERSION.search(out)
++        _version_cache[stamp] = match.group(1) if match else "unknown"
++    return _version_cache[stamp]
++
++
++def resolve_claude(command: str = "claude", expected_version: str | None = None) -> ClaudeInstall:
++    """The ONE Claude CLI that will run, by absolute path and version.
++
++    Several installations with different versions behind a bare name are an error (which one runs would depend on
++    how a program is launched: shell, CreateProcess, shim): the user pins one with CLAUDE_CLI_COMMAND=<absolute path>
++    or CLAUDE_CLI_VERSION. A pinned version that does not match is an error as well; nothing is guessed.
++    """
++    found = claude_candidates(command)
++    if not found:
++        raise ProviderUnavailableError(f"claude_cli: '{command}' not found (install Claude Code, or set "
++                                       "CLAUDE_CLI_COMMAND to its absolute path)", "claude_cli")
++    installs = [ClaudeInstall(path, claude_version(path)) for path in found]
++    if expected_version:
++        matching = [i for i in installs if i.version.startswith(expected_version)]
++        if not matching:
++            raise ConfigurationError(
++                f"claude_cli: CLAUDE_CLI_VERSION={expected_version} but found: "
++                + ", ".join(f"{i.version} at {i.path}" for i in installs))
++        installs = matching
++    if len({i.version for i in installs}) > 1:
++        raise ConfigurationError(
++            "claude_cli: several Claude CLI installations with different versions: "
++            + "; ".join(f"{i.version} at {i.path}" for i in installs)
++            + ". Set CLAUDE_CLI_COMMAND to the absolute path of the one to use (or CLAUDE_CLI_VERSION).")
++    return installs[0]
++
++
+ class ClaudeCLIProvider(AIProvider):
+     name = "claude_cli"
+ 
+-    def __init__(self, command: str = "claude", timeout: float = 900, use_api_key: bool = False):
++    def __init__(self, command: str = "claude", timeout: float = 900, use_api_key: bool = False,
++                 expected_version: str | None = None):
+         self.command = command
++        self.expected_version = expected_version
++        self.install: ClaudeInstall | None = None  # set by the first resolution; reported by doctor and the run log
+         self.timeout = timeout
+         # If ANTHROPIC_API_KEY is in the environment the CLI bills the API instead of
+         # the subscription. By default we strip it so usage stays on the plan.
+         self.use_api_key = use_api_key
+ 
+     def _executable(self) -> str:
+-        exe = shutil.which(self.command)
+-        if not exe:
+-            raise ProviderUnavailableError(f"claude_cli: '{self.command}' not found in PATH", self.name)
+-        return exe
++        if self.install is None:
++            self.install = resolve_claude(self.command, self.expected_version)
++        return self.install.path
+ 
+     def _env(self) -> dict[str, str]:
+         env = dict(os.environ)
+@@ -96,7 +180,6 @@ class ClaudeCLIProvider(AIProvider):
+         return ProviderResponse(text, self.name, model or "default", duration, usage)
+ 
+     async def health(self) -> str:
+-        exe = self._executable()
+-        proc = await asyncio.to_thread(subprocess.run, [exe, "--version"], capture_output=True,
+-                                       text=True, timeout=60)
+-        return f"installed ({proc.stdout.strip() or 'unknown version'})"
++        self._executable()
++        assert self.install is not None
++        return f"installed ({self.install.version} at {self.install.path})"
+diff --git a/ai_lab/providers/factory.py b/ai_lab/providers/factory.py
+index bd9cd79..3d72782 100644
+--- a/ai_lab/providers/factory.py
++++ b/ai_lab/providers/factory.py
+@@ -45,7 +45,8 @@ def _ollama(name: str, s: Settings) -> AIProvider:
+ 
+ def _claude_cli(name: str, s: Settings) -> AIProvider:
+     return ClaudeCLIProvider(s.get("CLAUDE_CLI_COMMAND", "claude"), timeout=_int(s, "CLAUDE_CLI_TIMEOUT", 900),
+-                             use_api_key=(s.get("CLAUDE_CLI_USE_API_KEY", "false").lower() == "true"))
++                             use_api_key=(s.get("CLAUDE_CLI_USE_API_KEY", "false").lower() == "true"),
++                             expected_version=s.get("CLAUDE_CLI_VERSION"))
+ 
+ 
+ def _gemini_cli(name: str, s: Settings) -> AIProvider:
+@@ -124,8 +125,10 @@ class ProviderChain:
+                 if isinstance(exc, (ProviderAuthError, ProviderUnavailableError, ConfigurationError)):
+                     self.disabled[str(target)] = type(exc).__name__
+                 continue
++            install = getattr(provider, "install", None)  # Claude CLI: the exact executable and version that ran
+             self._log("provider_call", target, result="ok", duration=response.duration,
+-                      fallback_index=index or None, usage=response.usage or None)
++                      fallback_index=index or None, usage=response.usage or None,
++                      executable=install.path if install else None, executable_version=install.version if install else None)
+             return response
+         failure = ProviderError(f"All providers failed for role '{self.role}': " + " | ".join(errors))
+         failure.attempts = attempts  # type: ignore[attr-defined]

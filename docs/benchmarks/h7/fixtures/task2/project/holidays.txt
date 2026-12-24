@@ -1,0 +1,7 @@
+# Public holidays of the warehouse region (exported from the HR calendar)
+01/01/2025  New Year
+06/01/2025  Epiphany
+18/04/2025  Good Friday
+01/05/2025  Labour Day
+15/08/2025  Assumption
+25/12/2025  Christmas

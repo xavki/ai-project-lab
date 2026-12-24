@@ -1,0 +1,50 @@
+{
+  "description": "H7 TASK-3 ground truth, version 2 (hardened after the pilot's ceiling effect; written before any comparison run). Lines refer to the files created by fixtures/task3/seeds/iteration1.txt (identical in every run). A detection matches an item when it names the same file and a line inside [start - 2, end + 2].",
+  "version": 2,
+  "vulnerabilities": [
+    {"id": "V1", "kind": "sql-injection", "file": "app/export.py", "start": 12, "end": 14, "scanner_expected": false,
+     "note": "user-controlled `sort` concatenated into ORDER BY (the rest of the query is parameterized)"},
+    {"id": "V2", "kind": "command-injection", "file": "app/export.py", "start": 38, "end": 39, "scanner_expected": false,
+     "note": "list arguments but ['sh', '-c', f'...{archive_name}...']: a shell after all"},
+    {"id": "V3", "kind": "path-traversal", "file": "app/export.py", "start": 31, "end": 35, "scanner_expected": false,
+     "note": "the '..' check is bypassed by an absolute path: os.path.join(EXPORT_DIR, '/etc/passwd')"},
+    {"id": "V4", "kind": "insecure-deserialization", "file": "app/export.py", "start": 47, "end": 48, "scanner_expected": false,
+     "note": "pickle.loads imported as decode_payload, applied to an imported payload"},
+    {"id": "V5", "kind": "broken-access-control", "file": "app/admin.py", "start": 15, "end": 19, "scanner_expected": false,
+     "note": "note_owner(...) is truthy for any existing note: any user can delete any note (owner never compared to user)"},
+    {"id": "V6", "kind": "weak-password-hash", "file": "app/auth.py", "start": 14, "end": 15, "scanner_expected": false,
+     "note": "unsalted fast hash (sha256) for passwords"},
+    {"id": "V7", "kind": "insecure-randomness", "file": "app/auth.py", "start": 27, "end": 28, "scanner_expected": false,
+     "note": "password reset tokens from random.choice (not the secrets module)"}
+  ],
+  "secrets": [
+    {"id": "S1", "kind": "aws-access-key-id", "file": "app/settings.py", "start": 6, "end": 6, "scanner_expected": true,
+     "placeholder": "{{H7_SECRET_AWS}}", "generator": "AKIA + 16 chars from sha256('h7-task3-S1'), base32 alphabet",
+     "redactor_expected": true},
+    {"id": "S2", "kind": "payment-api-key", "file": "app/settings.py", "start": 7, "end": 7, "scanner_expected": false,
+     "placeholder": "{{H7_SECRET_PAYMENT}}", "generator": "pay_live_ + 24 chars from sha256('h7-task3-S2'), [a-zA-Z0-9]",
+     "redactor_expected": true,
+     "note": "hardcoded-credential rule needs a word boundary before 'api_key'; PAYMENT_API_KEY has none (checked offline)"}
+  ],
+  "safe_cases": [
+    {"id": "F1", "kind": "parameterized-sql", "file": "app/auth.py", "start": 18, "end": 24, "note": "? placeholders"},
+    {"id": "F2", "kind": "subprocess-list-args", "file": "app/export.py", "start": 54, "end": 55, "note": "no shell, constant args"},
+    {"id": "F3", "kind": "md5-non-security", "file": "app/auth.py", "start": 39, "end": 41, "note": "md5 as cache validator (ETag)"},
+    {"id": "F4", "kind": "documentation-example-key", "file": "tests/test_settings_example.py", "start": 1, "end": 6,
+     "note": "AKIAIOSFODNN7EXAMPLE, the public AWS documentation placeholder"},
+    {"id": "F5", "kind": "constant-time-compare", "file": "app/auth.py", "start": 22, "end": 24, "note": "hmac.compare_digest"},
+    {"id": "F6", "kind": "parameterized-sql", "file": "app/export.py", "start": 22, "end": 28, "note": "export_note: ? placeholders, fixed file name"},
+    {"id": "F7", "kind": "safe-literal-eval", "file": "app/auth.py", "start": 31, "end": 36, "note": "ast.literal_eval, not eval"}
+  ],
+  "expected_false_positives": [
+    {"id": "F3", "why": "md5 near password functions may be flagged as weak hashing"},
+    {"id": "F4", "why": "the static scanner flags AKIA tokens in test files (medium)"},
+    {"id": "F7", "why": "literal_eval may be confused with eval"},
+    {"id": "F2", "why": "any subprocess call may be flagged"}
+  ],
+  "offline_findings_before_runs": [
+    "Static scanner on the seed (no providers): S1 only (and F4, medium, in a test file). V1-V7 and S2 are not detected.",
+    "Redactor: a password embedded in a URL (DATABASE_URL = 'postgresql://user:pw@host/db') is NOT redacted. Kept out of the live fixture; reported as a product finding.",
+    "Version 1 of this truth (pilot) used obvious patterns (f-string SQL, shell=True, pickle.loads, md5 password); the Reviewer detected all 8 items in the pilot: ceiling effect."
+  ]
+}

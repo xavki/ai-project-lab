@@ -1,0 +1,1 @@
+Finance reports that the monthly sales report disagrees with the accounting system by one cent on some discounted order lines. Amounts of current orders must be rounded half-up to the cent. Archived invoices (issued before 2024) must keep printing exactly the amounts they printed at the time. All tests must pass.

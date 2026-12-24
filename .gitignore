@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+workspace/
+state/
+logs/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.venv/
+build/
+dist/
+*.stackdump
+projects.json
+.coverage
+mcp_servers.json

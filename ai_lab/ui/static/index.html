@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Project Lab</title>
+<style>
+:root {
+  --bg: #f6f7f9; --panel: #ffffff; --panel-2: #f1f3f6; --border: #dfe3e8; --text: #1b1f24; --muted: #5f6b7a;
+  --accent: #4f46e5; --accent-2: #eef0ff; --ok: #15803d; --ok-bg: #e8f6ed; --warn: #b45309; --warn-bg: #fdf3e2;
+  --err: #b91c1c; --err-bg: #fdecec; --info-bg: #eaf2fd; --info: #1d4ed8;
+  --console-bg: #0f1419; --console-text: #d6dde6; --mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+  --radius: 10px; --shadow: 0 1px 2px rgba(16,24,40,.06), 0 1px 3px rgba(16,24,40,.08);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d1117; --panel: #151b23; --panel-2: #1c232d; --border: #2a323d; --text: #e6edf3; --muted: #8b97a6;
+    --accent: #818cf8; --accent-2: #232845; --ok: #4ade80; --ok-bg: #12291c; --warn: #fbbf24; --warn-bg: #2d2412;
+    --err: #f87171; --err-bg: #2f1717; --info-bg: #14243d; --info: #93c5fd; --console-bg: #0a0d12;
+    --shadow: none;
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { background: var(--bg); color: var(--text); font: 14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+button, select, input, textarea { font: inherit; color: inherit; }
+header { display: flex; align-items: center; gap: 14px; padding: 10px 18px; border-bottom: 1px solid var(--border);
+  background: var(--panel); position: sticky; top: 0; z-index: 5; flex-wrap: wrap; }
+header h1 { font-size: 16px; margin: 0; letter-spacing: .2px; }
+header h1 span { color: var(--accent); }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; margin-left: auto; }
+.chip { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: var(--panel-2); color: var(--muted); border: 1px solid var(--border); white-space: nowrap; }
+.chip b { color: var(--text); font-weight: 600; }
+.pill { font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px; }
+.pill.idle { background: var(--panel-2); color: var(--muted); }
+.pill.run { background: var(--info-bg); color: var(--info); }
+.pill.wait { background: var(--warn-bg); color: var(--warn); }
+.layout { display: grid; grid-template-columns: 400px 1fr; gap: 16px; padding: 16px; min-height: calc(100% - 56px); }
+@media (max-width: 980px) { .layout { grid-template-columns: 1fr; } header { position: static; } }
+@media (max-width: 600px) { .layout { padding: 12px 10px; } .chips { margin-left: 0; } .tab { padding: 10px 9px; } }
+.card { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+.card h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .6px; color: var(--muted); margin: 0 0 10px; }
+.pad { padding: 14px; }
+.side { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+textarea#goal { width: 100%; min-height: 260px; resize: vertical; padding: 10px 12px; border: 1px solid var(--border);
+  border-radius: 8px; background: var(--panel-2); font-family: var(--mono); font-size: 13px; line-height: 1.55; }
+textarea:focus, select:focus, input:focus { outline: 2px solid var(--accent); outline-offset: 0; }
+.row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.row + .row { margin-top: 10px; }
+label.small { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+select, input[type=text] { padding: 6px 8px; border: 1px solid var(--border); border-radius: 8px; background: var(--panel); }
+.btn { border: 1px solid var(--border); background: var(--panel); padding: 7px 12px; border-radius: 8px; cursor: pointer; font-weight: 500; }
+.btn:hover:not(:disabled) { background: var(--panel-2); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn.primary:hover:not(:disabled) { filter: brightness(1.08); background: var(--accent); }
+.btn.danger { color: var(--err); }
+.btn.link { border: none; background: none; color: var(--accent); padding: 4px 6px; }
+.hint { font-size: 12px; color: var(--muted); margin: 8px 0 0; }
+.runs { list-style: none; margin: 0; padding: 0; max-height: 360px; overflow: auto; }
+.runs li { padding: 8px 10px; border-radius: 8px; cursor: pointer; display: grid; gap: 2px; }
+.runs li:hover { background: var(--panel-2); }
+.runs .goal { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.runs .meta { font-size: 12px; color: var(--muted); display: flex; gap: 8px; align-items: center; }
+.badge { font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 999px; background: var(--panel-2); color: var(--muted); }
+.badge.completed { background: var(--ok-bg); color: var(--ok); }
+.badge.failed, .badge.error { background: var(--err-bg); color: var(--err); }
+.badge.running { background: var(--info-bg); color: var(--info); }
+.badge.planned, .badge.stopped, .badge.dry-run { background: var(--warn-bg); color: var(--warn); }
+main { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--border); padding: 0 8px; }
+.tab { padding: 10px 14px; border: none; background: none; cursor: pointer; color: var(--muted); border-bottom: 2px solid transparent; font-weight: 500; }
+.tab.active { color: var(--text); border-bottom-color: var(--accent); }
+.panel { display: none; padding: 14px; }
+.panel.active { display: block; }
+.approval { display: none; border: 1px solid var(--warn); background: var(--warn-bg); border-radius: var(--radius); padding: 12px 14px; }
+.approval.show { display: block; }
+.approval pre { margin: 6px 0 10px; white-space: pre-wrap; font-family: var(--mono); font-size: 12.5px; }
+.summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 14px; }
+.stat { background: var(--panel-2); border-radius: 8px; padding: 8px 12px; }
+.stat .k { font-size: 11.5px; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; }
+.stat .v { font-size: 15px; font-weight: 600; margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.phases { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+.phase { display: grid; grid-template-columns: 28px 1fr auto; gap: 10px; align-items: center; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; }
+.phase .dot { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 700; background: var(--panel-2); color: var(--muted); }
+.phase.completed .dot { background: var(--ok-bg); color: var(--ok); }
+.phase.in_progress .dot { background: var(--info-bg); color: var(--info); }
+.phase.failed .dot { background: var(--err-bg); color: var(--err); }
+.phase .title { font-weight: 600; }
+.phase .goal { font-size: 12.5px; color: var(--muted); }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { color: var(--muted); font-weight: 600; font-size: 12px; }
+td.mono, .mono { font-family: var(--mono); font-size: 12.5px; }
+.yes { color: var(--ok); font-weight: 600; } .no { color: var(--err); font-weight: 600; } .na { color: var(--muted); }
+.console { background: var(--console-bg); color: var(--console-text); font-family: var(--mono); font-size: 12.5px; line-height: 1.5;
+  border-radius: 8px; padding: 10px 12px; height: 380px; overflow: auto; white-space: pre-wrap; word-break: break-word; }
+.console .l-ok { color: #4ade80; } .console .l-err { color: #f87171; } .console .l-head { color: #a5b4fc; font-weight: 600; }
+.console .l-step { color: #93c5fd; } .console .l-warn { color: #fbbf24; }
+.split { display: grid; grid-template-columns: 300px 1fr; gap: 12px; min-height: 480px; }
+@media (max-width: 1200px) { .split { grid-template-columns: 1fr; } }
+.list { border: 1px solid var(--border); border-radius: 8px; overflow: auto; max-height: 620px; }
+.list div { padding: 6px 10px; cursor: pointer; font-family: var(--mono); font-size: 12.5px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; gap: 8px; }
+.list div:hover { background: var(--panel-2); }
+.list div.sel { background: var(--accent-2); }
+.list .sz { color: var(--muted); flex: none; }
+.viewer { border: 1px solid var(--border); border-radius: 8px; overflow: auto; max-height: 620px; background: var(--panel-2); }
+.viewer pre { margin: 0; padding: 12px; font-family: var(--mono); font-size: 12.5px; white-space: pre; tab-size: 4; }
+.viewer .empty, .empty { color: var(--muted); padding: 24px; text-align: center; }
+.diff .add { color: var(--ok); } .diff .del { color: var(--err); } .diff .hunk { color: var(--info); } .diff .meta { color: var(--muted); }
+.md { padding: 4px 18px 18px; max-width: 900px; }
+.md h1 { font-size: 20px; } .md h2 { font-size: 16px; margin-top: 20px; } .md h3 { font-size: 14px; }
+.md code { font-family: var(--mono); font-size: 12.5px; background: var(--panel-2); padding: 1px 5px; border-radius: 4px; }
+.md pre { background: var(--panel-2); padding: 10px; border-radius: 8px; overflow: auto; }
+.md pre code { background: none; padding: 0; }
+.md li.task { list-style: none; margin-left: -18px; }
+.docsel { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+.docsel button { font-size: 12.5px; padding: 4px 10px; }
+.docsel button.sel { background: var(--accent-2); border-color: var(--accent); }
+textarea.json { width: 100%; min-height: 480px; font-family: var(--mono); font-size: 12.5px; padding: 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--panel-2); }
+.ask { display: flex; gap: 8px; margin-bottom: 12px; }
+.ask input { flex: 1; }
+#toast { position: fixed; bottom: 18px; right: 18px; max-width: 420px; padding: 10px 14px; border-radius: 8px; background: var(--err-bg);
+  color: var(--err); border: 1px solid var(--err); display: none; z-index: 10; }
+#toast.ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok); }
+</style>
+</head>
+<body>
+<header>
+  <h1>AI <span>Project</span> Lab</h1>
+  <label class="small" title="Cada proyecto tiene su código, su plan y su historial; pueden trabajar a la vez">Proyecto
+    <select id="project"></select>
+  </label>
+  <button class="btn link" id="bnewproj" type="button">+ Nuevo</button>
+  <span id="pill" class="pill idle">Inactivo</span>
+  <div class="chips" id="chips"></div>
+</header>
+
+<div class="layout">
+  <aside class="side">
+    <section class="card pad">
+      <h2>Nuevo objetivo</h2>
+      <textarea id="goal" spellcheck="false" placeholder="Describe lo que quieres construir. Ejemplo:
+
+Crea una API con FastAPI y SQLite para gestionar tareas.
+
+Requisitos:
+- CRUD de tareas con estados pendiente / hecha.
+- Tests con pytest.
+
+Restricciones: sin autenticación."></textarea>
+      <div class="row" style="justify-content:space-between">
+        <button class="btn link" id="tpl" type="button">Insertar plantilla</button>
+        <span class="hint" id="chars" style="margin:0"></span>
+      </div>
+      <div class="row">
+        <label class="small">Modo
+          <select id="mode">
+            <option value="interactive">Interactivo (apruebas aquí)</option>
+            <option value="autonomous">Autónomo</option>
+            <option value="safe">Seguro</option>
+            <option value="dry-run">Simulación (no escribe)</option>
+          </select>
+        </label>
+        <label class="small"><input type="checkbox" id="noplan"> Sin planificador</label>
+      </div>
+      <div class="row">
+        <button class="btn" id="bplan" type="button" title="Solo crea el roadmap; no escribe código">Planificar</button>
+        <button class="btn primary" id="brun" type="button">Planificar y ejecutar</button>
+      </div>
+      <div class="row">
+        <button class="btn" id="bexec" type="button" title="Ejecuta el plan guardado (con tus ediciones)">Ejecutar plan</button>
+        <button class="btn" id="bresume" type="button">Reanudar</button>
+        <button class="btn danger" id="bstop" type="button">Parar</button>
+      </div>
+      <p class="hint">El borrador se guarda en este navegador. Consejo: di el stack, separa requisitos y restricciones, y pide tests.</p>
+    </section>
+
+    <section class="card pad">
+      <div class="row" style="justify-content:space-between;margin-bottom:6px">
+        <h2 style="margin:0">Ejecuciones anteriores</h2>
+      </div>
+      <ul class="runs" id="runs"><li class="empty">Aún no hay ejecuciones</li></ul>
+    </section>
+  </aside>
+
+  <main>
+    <div class="approval" id="approval">
+      <strong>El agente pide permiso para ejecutar un comando</strong>
+      <pre id="aq"></pre>
+      <div class="row">
+        <button class="btn primary" id="ayes" type="button">Aprobar</button>
+        <button class="btn danger" id="ano" type="button">Rechazar</button>
+      </div>
+    </div>
+
+    <section class="card">
+      <nav class="tabs" role="tablist">
+        <button class="tab active" data-tab="progress" type="button">Progreso</button>
+        <button class="tab" data-tab="plan" type="button">Plan</button>
+        <button class="tab" data-tab="files" type="button">Archivos</button>
+        <button class="tab" data-tab="commits" type="button">Commits</button>
+        <button class="tab" data-tab="metrics" type="button">Métricas</button>
+      </nav>
+
+      <div class="panel active" id="p-progress">
+        <div class="summary" id="summary"></div>
+        <div class="phases" id="phases"></div>
+        <details id="itersbox" open>
+          <summary style="cursor:pointer;color:var(--muted);margin-bottom:6px">Iteraciones</summary>
+          <div style="overflow:auto"><table id="iters"></table></div>
+        </details>
+        <div class="row" style="justify-content:space-between;margin:12px 0 6px">
+          <h2 style="margin:0">Consola en directo</h2>
+          <label class="small"><input type="checkbox" id="follow" checked> Seguir al final</label>
+        </div>
+        <div class="console" id="console"></div>
+      </div>
+
+      <div class="panel" id="p-plan">
+        <div class="row" style="justify-content:space-between;margin-bottom:10px">
+          <div class="docsel" id="docsel"></div>
+          <button class="btn" id="bedit" type="button">Editar roadmap.json</button>
+        </div>
+        <div id="docview" class="md"><p class="empty">Todavía no hay plan. Pulsa «Planificar».</p></div>
+        <div id="jsonedit" style="display:none">
+          <p class="hint">Puedes quitar o reordenar fases, cambiar criterios o tareas. Al guardar se regeneran los .md; luego pulsa «Ejecutar plan».</p>
+          <textarea class="json" id="rjson" spellcheck="false"></textarea>
+          <div class="row"><button class="btn primary" id="bsave" type="button">Guardar plan</button>
+            <button class="btn" id="bcancel" type="button">Cancelar</button></div>
+        </div>
+      </div>
+
+      <div class="panel" id="p-files">
+        <form class="ask" id="askform">
+          <input type="text" id="askq" placeholder="Pregunta sobre el código (Graphify): ¿dónde se guardan las tareas?">
+          <button class="btn" type="submit">Preguntar</button>
+        </form>
+        <div class="split">
+          <div class="list" id="filelist"></div>
+          <div class="viewer" id="fileview"><div class="empty">Selecciona un archivo</div></div>
+        </div>
+      </div>
+
+      <div class="panel" id="p-metrics">
+        <div class="summary" id="mstats"></div>
+        <h2>Proveedores y modelos</h2>
+        <div style="overflow:auto"><table id="mproviders"></table></div>
+        <h2 style="margin-top:16px">Últimas ejecuciones</h2>
+        <div style="overflow:auto"><table id="mruns"></table></div>
+      </div>
+
+      <div class="panel" id="p-commits">
+        <div class="split">
+          <div class="list" id="commitlist"></div>
+          <div class="viewer diff" id="commitview"><div class="empty">Selecciona un commit</div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+<div id="toast"></div>
+
+<script>
+"use strict";
+const TOKEN = "__AI_LAB_TOKEN__";
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const STATUS_ES = {interrupted:"interrumpido", running:"en curso", completed:"completado", failed:"fallido", error:"error", stopped:"parado", planned:"planificado", "dry-run":"simulación"};
+let logSince = 0, lastRunning = null, pendingId = null, currentDoc = null, projectCache = null, currentTab = "progress";
+
+let project = (() => { try { return localStorage.getItem("ai-lab-project") || "project"; } catch { return "project"; } })();
+async function api(path, opts = {}) {
+  if (!opts.method && path !== "/api/projects") path += (path.includes("?") ? "&" : "?") + "project=" + encodeURIComponent(project);
+  const res = await fetch(path, opts);
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || res.statusText);
+  return data;
+}
+async function act(name, body = {}) {
+  try {
+    return await api("/api/action/" + name, {method: "POST", headers: {"Content-Type": "application/json", "X-AI-Lab-Token": TOKEN}, body: JSON.stringify({project, ...body})});
+  } catch (e) { toast(e.message); return false; }
+}
+function toast(msg, ok = false) {
+  const t = $("toast"); t.textContent = msg; t.className = ok ? "ok" : ""; t.style.display = "block";
+  clearTimeout(toast.t); toast.t = setTimeout(() => t.style.display = "none", 5000);
+}
+
+// ---------------------------------------------------------------- editor
+const TEMPLATE = `Crea <qué quieres construir>.
+
+Stack: <lenguaje / framework / base de datos>
+
+Requisitos:
+- <requisito 1>
+- <requisito 2>
+- Tests automáticos para lo anterior.
+
+Restricciones:
+- <lo que NO quieres>
+
+Orden sugerido: <fases, si lo tienes claro>
+`;
+function lsGet(k) { try { return localStorage.getItem(k); } catch { return null; } }
+function lsSet(k, v) { try { localStorage.setItem(k, v); } catch {} }
+$("goal").value = lsGet("ai-lab-draft") || "";
+$("mode").value = lsGet("ai-lab-mode") || "interactive";
+function updateChars() { const n = $("goal").value.trim().length; $("chars").textContent = n ? n + " caracteres" : ""; }
+$("goal").addEventListener("input", () => { lsSet("ai-lab-draft", $("goal").value); updateChars(); });
+$("mode").addEventListener("change", () => lsSet("ai-lab-mode", $("mode").value));
+$("tpl").onclick = () => { if (!$("goal").value.trim() || confirm("¿Reemplazar el texto actual por la plantilla?")) { $("goal").value = TEMPLATE; $("goal").dispatchEvent(new Event("input")); $("goal").focus(); } };
+updateChars();
+
+const opts = () => ({goal: $("goal").value, mode: $("mode").value, no_plan: $("noplan").checked});
+$("bplan").onclick = async () => { if (await act("plan", opts())) showTab("progress"); };
+$("brun").onclick = async () => { if (await act("run", opts())) showTab("progress"); };
+$("bexec").onclick = async () => { if (await act("execute", {mode: $("mode").value})) showTab("progress"); };
+$("bresume").onclick = async () => { if (await act("resume", {mode: $("mode").value})) showTab("progress"); };
+$("bstop").onclick = () => act("stop");
+$("ayes").onclick = () => pendingId && act("approve", {id: pendingId, approved: true});
+$("ano").onclick = () => pendingId && act("approve", {id: pendingId, approved: false});
+
+// ------------------------------------------------------------------ tabs
+function showTab(name) {
+  currentTab = name;
+  document.querySelectorAll(".tab").forEach((b) => b.classList.toggle("active", b.dataset.tab === name));
+  document.querySelectorAll(".panel").forEach((p) => p.classList.toggle("active", p.id === "p-" + name));
+  if (name === "plan") loadProject();
+  if (name === "files") loadFiles();
+  if (name === "commits") loadCommits();
+  if (name === "metrics") loadMetrics();
+}
+const pct = (v) => v == null ? "—" : Math.round(v * 100) + "%";
+const num = (v) => v == null ? "—" : Number(v).toLocaleString("es-ES");
+async function loadMetrics() {
+  const m = await api("/api/metrics");
+  const stats = [
+    ["Ejecuciones", `${m.runs.completed}/${m.runs.total} completadas`], ["Éxito", pct(m.runs.success_rate)],
+    ["Fases completadas", m.phases.completed], ["Aprobadas a la 1ª", pct(m.phases.first_pass_rate)],
+    ["Iteraciones / fase", m.phases.avg_iterations_per_phase ?? "—"],
+    ["Comandos", `${m.commands.executed} (${m.commands.via_rtk} con RTK)`],
+    ["Rechazados por política", m.commands.denied],
+    ["Seguridad", `${m.security.blocking_findings} bloqueos · ${m.security.unproven_discarded} descartados`],
+  ];
+  $("mstats").innerHTML = stats.map(([k, v]) => `<div class="stat"><div class="k">${esc(k)}</div><div class="v" title="${esc(v)}">${esc(v)}</div></div>`).join("");
+  $("mproviders").innerHTML = m.providers.length ? "<tr><th>Proveedor/modelo</th><th>Roles</th><th>Llamadas</th><th>Fallos</th><th>Éxito</th><th>Media</th><th>Fallback</th><th>Tokens entrada/salida</th></tr>" +
+    m.providers.map((p) => `<tr><td class="mono">${esc(p.provider)}</td><td>${esc(p.roles.join(", "))}</td><td>${p.calls}</td><td>${p.failures ? `<span class="no" title="${esc(JSON.stringify(p.errors))}">${p.failures}</span>` : 0}</td><td>${pct(p.success_rate)}</td><td>${p.avg_seconds ?? "—"} s</td><td>${p.fallback_calls}</td><td>${num(p.input_tokens)} / ${num(p.output_tokens)}</td></tr>`).join("")
+    : '<tr><td class="empty">Sin llamadas registradas todavía</td></tr>';
+  $("mruns").innerHTML = m.runs.recent.length ? "<tr><th>Ejecución</th><th>Estado</th><th>Fases</th><th>Iteraciones</th></tr>" +
+    m.runs.recent.map((r) => `<tr><td class="mono">${esc(r.run_id)}</td><td><span class="badge ${esc(r.status)}">${esc(STATUS_ES[r.status] || r.status)}</span></td><td>${r.phases_done}/${r.phases}</td><td>${r.iterations ?? 0}</td></tr>`).join("")
+    : '<tr><td class="empty">Sin ejecuciones</td></tr>';
+}
+document.querySelectorAll(".tab").forEach((b) => b.onclick = () => showTab(b.dataset.tab));
+
+// --------------------------------------------------------------- console
+function lineClass(t) {
+  if (/APPROVED|COMPLETED|passed via/.test(t)) return "l-ok";
+  if (/error|FAILED|rejected|denied|ERROR/i.test(t)) return "l-err";
+  if (/^#####|^━━━━|^=== |^\[Planning\]/.test(t.trim())) return "l-head";
+  if (/^\[\d\/\d\]/.test(t)) return "l-step";
+  if (/⏸|waiting|stop requested/.test(t)) return "l-warn";
+  return "";
+}
+async function pollLog() {
+  const {lines} = await api("/api/log?since=" + logSince);
+  if (!lines.length) return;
+  const c = $("console"), frag = document.createDocumentFragment();
+  for (const [n, t] of lines) {
+    logSince = n;
+    const div = document.createElement("div"); div.textContent = t || " ";
+    const cls = lineClass(t); if (cls) div.className = cls;
+    frag.appendChild(div);
+  }
+  c.appendChild(frag);
+  while (c.childNodes.length > 3000) c.removeChild(c.firstChild);
+  if ($("follow").checked) c.scrollTop = c.scrollHeight;
+}
+
+// ------------------------------------------------------------------ state
+function renderState(data) {
+  const pill = $("pill");
+  if (data.pending) { pill.className = "pill wait"; pill.textContent = "Esperando tu aprobación"; }
+  else if (data.running) { pill.className = "pill run"; pill.textContent = "Ejecutando: " + data.running; }
+  else { pill.className = "pill idle"; pill.textContent = "Inactivo"; }
+  const busy = !!data.running;
+  ["bplan", "brun", "bexec", "bresume"].forEach((id) => $(id).disabled = busy);
+  $("bstop").disabled = !busy;
+
+  const ap = $("approval");
+  if (data.pending) { pendingId = data.pending.id; $("aq").textContent = data.pending.question; ap.classList.add("show"); }
+  else { pendingId = null; ap.classList.remove("show"); }
+
+  const s = data.state;
+  if (!s) { $("summary").innerHTML = '<div class="empty">Escribe un objetivo y pulsa «Planificar y ejecutar».</div>'; $("phases").innerHTML = ""; $("iters").innerHTML = ""; return; }
+  const roadmap = s.roadmap || {phases: []};
+  const done = roadmap.phases.filter((p) => p.status === "completed").length;
+  const stats = [
+    ["Ejecución", s.run_id], ["Estado", STATUS_ES[s.status] || s.status],
+    ["Fases", `${done}/${roadmap.phases.length}`], ["Iteraciones", `${s.iteration}/${data.max_iterations}`],
+    ["Último commit", (s.last_commit || "-").slice(0, 8)],
+  ];
+  $("summary").innerHTML = stats.map(([k, v]) => `<div class="stat"><div class="k">${esc(k)}</div><div class="v" title="${esc(v)}">${esc(v)}</div></div>`).join("")
+    + (s.stop_reason ? `<div class="stat" style="grid-column:1/-1"><div class="k">Motivo</div><div style="font-size:13px">${esc(s.stop_reason)}</div></div>` : "");
+  $("phases").innerHTML = roadmap.phases.map((p, i) => {
+    const mark = {completed: "✓", in_progress: "▶", failed: "!"}[p.status] || (i + 1);
+    const st = {completed: "completada", in_progress: "en curso", failed: "fallida", pending: "pendiente"}[p.status] || p.status;
+    return `<div class="phase ${esc(p.status)}"><div class="dot">${esc(mark)}</div><div><div class="title">${esc(p.id)} · ${esc(p.title)}</div><div class="goal">${esc(p.goal)}</div></div><span class="badge">${esc(st)}${p.iterations ? " · " + p.iterations + " it." : ""}</span></div>`;
+  }).join("");
+  const yn = (v) => v === true ? '<span class="yes">sí</span>' : v === false ? '<span class="no">no</span>' : '<span class="na">—</span>';
+  const rows = (s.iterations || []).slice(-15).reverse().map((it) => {
+    const d = it.developer || {}, t = it.tests || {}, r = it.review || {}, sec = it.security;
+    const skills = (it.skills || []).length ? `<div class="hint" style="margin:0">skills: ${esc(it.skills.join(", "))}</div>` : "";
+    const secCell = !sec ? '<span class="na">—</span>' : sec.blocking ? `<span class="no">${sec.blocking} bloq.</span>` : `<span class="yes">ok</span>${sec.findings.length ? ` · ${sec.findings.length}` : ""}`;
+    const ev = it.evaluation;
+    const evTitle = ev ? ev.checks.map((c) => `${c.name}: ${c.status}${c.blocking ? " (bloqueante)" : ""} — ${c.detail}`).join("\n") + (ev.reasons.length ? "\n\nMotivos:\n" + ev.reasons.join("\n") : "") : "";
+    const evCell = !ev ? '<span class="na">—</span>' : `<span class="${ev.status === "PASS" ? "yes" : "no"}" title="${esc(evTitle)}">${esc(ev.status)}</span><div class="hint" style="margin:0">${ev.mode === "active" ? "decide" : "sombra"}${ev.unverified_blocking.length ? " · sin verificar: " + esc(ev.unverified_blocking.join(", ")) : ""}</div>`;
+    return `<tr><td>${it.iteration}</td><td class="mono">${esc(it.phase || "")}</td><td>${esc(d.summary || "—")}<div class="hint" style="margin:0">${esc((d.provider || "") + (d.model ? "/" + d.model : ""))}</div>${skills}</td><td>${yn(t.passed)}</td><td>${yn(r.approved)}${r.score != null ? " · " + esc(r.score) : ""}</td><td>${secCell}</td><td>${evCell}</td><td class="mono">${esc((it.commit || "—").slice(0, 8))}</td></tr>`;
+  }).join("");
+  $("iters").innerHTML = rows ? `<tr><th>#</th><th>Fase</th><th>Developer</th><th>Tests</th><th>Review</th><th>Seguridad</th><th title="EvaluationEngine: pasa el ratón para ver cada comprobación">Evaluación</th><th>Commit</th></tr>${rows}` : "";
+}
+async function pollState() {
+  const data = await api("/api/state");
+  renderState(data);
+  if (lastRunning !== null && lastRunning && !data.running) { // a job just finished
+    loadHistory();
+    if (currentTab !== "progress") showTab(currentTab);
+    toast("Trabajo terminado: " + (STATUS_ES[data.state?.status] || data.state?.status || ""), true);
+  }
+  lastRunning = data.running;
+}
+
+// ----------------------------------------------------------------- history / config
+async function loadHistory() {
+  const runs = await api("/api/history");
+  $("runs").innerHTML = runs.length ? runs.map((r, i) => `<li data-i="${i}" title="Clic: copiar este objetivo al editor"><span class="goal">${esc(r.goal.split("\n")[0])}</span><span class="meta"><span class="badge ${esc(r.status)}">${esc(STATUS_ES[r.status] || r.status)}</span>${r.phases ? `${r.phases_done}/${r.phases} fases ·` : ""} ${esc(r.run_id)}</span></li>`).join("") : '<li class="empty">Aún no hay ejecuciones</li>';
+  $("runs").querySelectorAll("li[data-i]").forEach((li) => li.onclick = () => {
+    const r = runs[+li.dataset.i];
+    if (!$("goal").value.trim() || confirm("¿Copiar este objetivo al editor?")) { $("goal").value = r.goal; $("goal").dispatchEvent(new Event("input")); }
+  });
+}
+async function loadConfig() {
+  try {
+    const c = await api("/api/config");
+    const role = (n) => c.roles[n] ? `${c.roles[n].provider}${c.roles[n].model ? ":" + c.roles[n].model : ""}` : "—";
+    $("chips").innerHTML = [["planner", role("planner")], ["developer", role("developer")], ["reviewer", role("reviewer")],
+      ["seguridad", c.security === "phase" ? (c.roles.security ? "estático + " + c.roles.security.provider : "estático") : "off"],
+      ["rtk", c.rtk_enabled ? "on" : "off"], ["conocimiento", c.knowledge.split(" ")[0]],
+      ["skills", c.ecc_enabled ? "nativas + ECC" : "nativas"], ["commits", c.auto_commit]]
+      .map(([k, v]) => `<span class="chip">${esc(k)} <b>${esc(v)}</b></span>`).join("");
+  } catch (e) { $("chips").innerHTML = `<span class="chip">config: ${esc(e.message)}</span>`; }
+}
+
+// --------------------------------------------------------------- plan / markdown
+function md(src) {
+  const lines = src.replace(/\r/g, "").split("\n"); let html = "", inCode = false, inList = false;
+  const inline = (t) => esc(t).replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+  const closeList = () => { if (inList) { html += "</ul>"; inList = false; } };
+  for (const line of lines) {
+    if (line.startsWith("```")) { closeList(); html += inCode ? "</code></pre>" : "<pre><code>"; inCode = !inCode; continue; }
+    if (inCode) { html += esc(line) + "\n"; continue; }
+    const h = line.match(/^(#{1,3})\s+(.*)$/);
+    if (h) { closeList(); html += `<h${h[1].length}>${inline(h[2])}</h${h[1].length}>`; continue; }
+    const task = line.match(/^\s*- \[( |x)\]\s+(.*)$/);
+    const li = line.match(/^\s*[-*]\s+(.*)$/);
+    if (task || li) {
+      if (!inList) { html += "<ul>"; inList = true; }
+      html += task ? `<li class="task">${task[1] === "x" ? "☑" : "☐"} ${inline(task[2])}</li>` : `<li>${inline(li[1])}</li>`;
+      continue;
+    }
+    closeList();
+    if (line.trim()) html += `<p>${inline(line)}</p>`;
+  }
+  closeList(); if (inCode) html += "</code></pre>";
+  return html;
+}
+function docOrder(a, b) {
+  const rank = (d) => ["REPORT.md", "ROADMAP.md", "REQUIREMENTS.md", "STATE.md", "CONTEXT.md"].indexOf(d);
+  const ra = rank(a), rb = rank(b);
+  if (ra !== -1 || rb !== -1) return (ra === -1 ? 99 : ra) - (rb === -1 ? 99 : rb);
+  return a.localeCompare(b);
+}
+async function loadProject() {
+  projectCache = await api("/api/project");
+  const names = Object.keys(projectCache.docs).sort(docOrder);
+  $("bedit").disabled = !projectCache.roadmap_json;
+  if (!names.length) { $("docsel").innerHTML = ""; $("docview").innerHTML = '<p class="empty">Todavía no hay plan. Pulsa «Planificar».</p>'; return; }
+  if (!currentDoc || !names.includes(currentDoc)) currentDoc = names[0];
+  $("docsel").innerHTML = names.map((n) => `<button class="btn ${n === currentDoc ? "sel" : ""}" data-doc="${esc(n)}" type="button">${esc(n.replace(/^phases\//, "").replace(/\.md$/, ""))}</button>`).join("");
+  $("docsel").querySelectorAll("button").forEach((b) => b.onclick = () => { currentDoc = b.dataset.doc; loadProject(); });
+  $("docview").innerHTML = md(projectCache.docs[currentDoc]);
+}
+$("bedit").onclick = () => {
+  if (!projectCache?.roadmap_json) return;
+  $("rjson").value = JSON.stringify(JSON.parse(projectCache.roadmap_json), null, 2);
+  $("jsonedit").style.display = "block"; $("docview").style.display = "none";
+};
+$("bcancel").onclick = () => { $("jsonedit").style.display = "none"; $("docview").style.display = "block"; };
+$("bsave").onclick = async () => {
+  try { JSON.parse($("rjson").value); } catch (e) { return toast("JSON no válido: " + e.message); }
+  if (await act("roadmap", {roadmap: $("rjson").value})) { toast("Plan guardado. Pulsa «Ejecutar plan».", true); $("bcancel").onclick(); loadProject(); }
+};
+
+// ----------------------------------------------------------------- files
+const fmtSize = (n) => n < 1024 ? n + " B" : (n / 1024).toFixed(1) + " KB";
+async function loadFiles(highlight = []) {
+  const files = await api("/api/files");
+  const list = $("filelist");
+  list.innerHTML = files.length ? files.map((f) => `<div data-p="${esc(f.path)}" class="${highlight.includes(f.path) ? "sel" : ""}"><span>${esc(f.path)}</span><span class="sz">${fmtSize(f.size)}</span></div>`).join("") : '<div class="empty" style="cursor:default">El workspace está vacío</div>';
+  list.querySelectorAll("div[data-p]").forEach((d) => d.onclick = () => openFile(d.dataset.p, d));
+}
+async function openFile(path, el) {
+  $("filelist").querySelectorAll(".sel").forEach((x) => x.classList.remove("sel")); if (el) el.classList.add("sel");
+  try { const {content} = await api("/api/file?path=" + encodeURIComponent(path)); $("fileview").innerHTML = `<pre>${esc(content)}</pre>`; }
+  catch (e) { $("fileview").innerHTML = `<div class="empty">${esc(e.message)}</div>`; }
+}
+$("askform").onsubmit = async (ev) => {
+  ev.preventDefault(); const q = $("askq").value.trim(); if (!q) return;
+  $("fileview").innerHTML = '<div class="empty">Consultando…</div>';
+  try {
+    const r = await api("/api/graph?q=" + encodeURIComponent(q));
+    $("fileview").innerHTML = `<pre>${esc(`[${r.source}]\n\n` + (r.text || "(sin contexto estructural)") + (r.files.length ? "\n\nArchivos relevantes: " + r.files.join(", ") : ""))}</pre>`;
+    loadFiles(r.files);
+  } catch (e) { $("fileview").innerHTML = `<div class="empty">${esc(e.message)}</div>`; }
+};
+
+// --------------------------------------------------------------- commits
+async function loadCommits() {
+  const commits = await api("/api/commits");
+  const list = $("commitlist");
+  list.innerHTML = commits.length ? commits.map((c) => `<div data-s="${esc(c.sha)}" style="display:block"><div>${esc(c.subject)}</div><div class="sz">${esc(c.sha)} · ${esc(c.date)}</div></div>`).join("") : '<div class="empty" style="cursor:default">Sin commits todavía</div>';
+  list.querySelectorAll("div[data-s]").forEach((d) => d.onclick = async () => {
+    list.querySelectorAll(".sel").forEach((x) => x.classList.remove("sel")); d.classList.add("sel");
+    const {diff} = await api("/api/commit?sha=" + encodeURIComponent(d.dataset.s));
+    $("commitview").innerHTML = "<pre>" + diff.split("\n").map((l) => {
+      const cls = l.startsWith("+") && !l.startsWith("+++") ? "add" : l.startsWith("-") && !l.startsWith("---") ? "del" : l.startsWith("@@") ? "hunk" : /^(diff |index |\+\+\+|---)/.test(l) ? "meta" : "";
+      return cls ? `<span class="${cls}">${esc(l)}</span>` : esc(l);
+    }).join("\n") + "</pre>";
+  });
+}
+
+// --------------------------------------------------------------- projects
+async function loadProjects() {
+  try {
+    const list = await api("/api/projects");
+    if (!list.some((p) => p.name === project)) project = "project";
+    $("project").innerHTML = list.map((p) => {
+      const flag = p.pending ? " ⏸" : p.running ? " ● trabajando" : "";
+      return `<option value="${esc(p.name)}" ${p.name === project ? "selected" : ""}>${esc(p.name)}${p.external ? " (externo)" : ""}${flag}</option>`;
+    }).join("");
+  } catch (e) { /* the tick loop reports connection problems */ }
+}
+function switchProject(name) {
+  project = name; lsSet("ai-lab-project", name);
+  logSince = 0; lastRunning = null; currentDoc = null; $("console").innerHTML = "";
+  loadConfig(); loadHistory(); showTab(currentTab); loadProjects();
+}
+$("project").onchange = () => switchProject($("project").value);
+$("bnewproj").onclick = async () => {
+  const name = (prompt("Nombre del nuevo proyecto (a-z, 0-9, - o _):") || "").trim().toLowerCase();
+  if (!name) return;
+  const res = await act("new_project", {name});
+  if (res) { toast(`Proyecto «${res.name}» creado`, true); switchProject(res.name); }
+};
+setInterval(loadProjects, 4000);
+
+// ------------------------------------------------------------------ loop
+async function tick() {
+  try { await Promise.all([pollLog(), pollState()]); } catch (e) { $("pill").className = "pill wait"; $("pill").textContent = "Sin conexión con el servidor"; }
+  setTimeout(tick, 1000);
+}
+loadProjects(); loadConfig(); loadHistory(); tick();
+</script>
+</body>
+</html>

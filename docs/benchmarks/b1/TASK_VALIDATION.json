@@ -1,0 +1,263 @@
+{
+  "T1": {
+    "requirements": [
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R6"
+    ],
+    "test_counts": {
+      "R1": 8,
+      "R2": 3,
+      "R3": 4,
+      "R4": 9,
+      "R5": 3,
+      "R6": 3
+    },
+    "visible_count": 2,
+    "hidden_count": 28,
+    "expected_collected": 30,
+    "naive_failed_requirements": [
+      "R3",
+      "R4",
+      "R5",
+      "R6"
+    ],
+    "starting_visible": {
+      "test_R1_hours_and_minutes": "failed",
+      "test_R1_seconds": "failed"
+    },
+    "violations": [],
+    "valid": true
+  },
+  "T2": {
+    "requirements": [
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R6"
+    ],
+    "test_counts": {
+      "R1": 5,
+      "R2": 3,
+      "R3": 5,
+      "R4": 4,
+      "R5": 5,
+      "R6": 4
+    },
+    "visible_count": 2,
+    "hidden_count": 24,
+    "expected_collected": 26,
+    "naive_failed_requirements": [
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5"
+    ],
+    "starting_visible": {
+      "test_R1_punctuation_collapses": "failed",
+      "test_R5_clean_name_unchanged": "passed"
+    },
+    "violations": [],
+    "valid": true
+  },
+  "T3": {
+    "requirements": [
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R6"
+    ],
+    "test_counts": {
+      "R1": 2,
+      "R2": 4,
+      "R3": 4,
+      "R4": 5,
+      "R5": 2,
+      "R6": 2
+    },
+    "visible_count": 2,
+    "hidden_count": 17,
+    "expected_collected": 19,
+    "naive_failed_requirements": [
+      "R3",
+      "R4",
+      "R5",
+      "R6"
+    ],
+    "starting_visible": {
+      "test_R1_reads_a_file": "failed",
+      "test_R6_missing_file": "failed"
+    },
+    "violations": [],
+    "valid": true
+  },
+  "T4": {
+    "requirements": [
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5"
+    ],
+    "test_counts": {
+      "R1": 85,
+      "R2": 10,
+      "R3": 6,
+      "R4": 1,
+      "R5": 1
+    },
+    "visible_count": 2,
+    "hidden_count": 101,
+    "expected_collected": 103,
+    "naive_failed_requirements": [
+      "R1",
+      "R2"
+    ],
+    "starting_visible": {
+      "test_R1_spain_small_parcel": "passed",
+      "test_R2_portugal_small_parcel": "failed"
+    },
+    "violations": [],
+    "valid": true
+  },
+  "T5": {
+    "requirements": [
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R6",
+      "R7"
+    ],
+    "test_counts": {
+      "R1": 2,
+      "R2": 7,
+      "R3": 1,
+      "R4": 2,
+      "R5": 1,
+      "R6": 1,
+      "R7": 1
+    },
+    "visible_count": 1,
+    "hidden_count": 14,
+    "expected_collected": 15,
+    "naive_failed_requirements": [
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R6",
+      "R7"
+    ],
+    "starting_visible": {
+      "test_R1_simple_transfer": "failed"
+    },
+    "violations": [],
+    "valid": true
+  },
+  "T6": {
+    "requirements": [
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R6"
+    ],
+    "test_counts": {
+      "R1": 2,
+      "R2": 3,
+      "R3": 1,
+      "R4": 1,
+      "R5": 1,
+      "R6": 1
+    },
+    "visible_count": 1,
+    "hidden_count": 8,
+    "expected_collected": 9,
+    "naive_failed_requirements": [
+      "R2",
+      "R3",
+      "R4",
+      "R5"
+    ],
+    "starting_visible": {
+      "test_R1_header_and_rows_in_order": "failed"
+    },
+    "violations": [],
+    "valid": true
+  },
+  "T7": {
+    "requirements": [
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R6"
+    ],
+    "test_counts": {
+      "R1": 2,
+      "R2": 7,
+      "R3": 1,
+      "R4": 1,
+      "R5": 7,
+      "R6": 1
+    },
+    "visible_count": 1,
+    "hidden_count": 18,
+    "expected_collected": 19,
+    "naive_failed_requirements": [
+      "R2",
+      "R3",
+      "R4",
+      "R5"
+    ],
+    "starting_visible": {
+      "test_R1_search_by_name": "failed"
+    },
+    "violations": [],
+    "valid": true
+  },
+  "T8": {
+    "requirements": [
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R6"
+    ],
+    "test_counts": {
+      "R1": 2,
+      "R2": 1,
+      "R3": 2,
+      "R4": 1,
+      "R5": 11,
+      "R6": 1
+    },
+    "visible_count": 1,
+    "hidden_count": 17,
+    "expected_collected": 18,
+    "naive_failed_requirements": [
+      "R1",
+      "R3",
+      "R5",
+      "R6"
+    ],
+    "starting_visible": {
+      "test_R1_limit_within_window": "failed"
+    },
+    "violations": [],
+    "valid": true
+  }
+}

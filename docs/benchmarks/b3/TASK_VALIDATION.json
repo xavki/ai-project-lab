@@ -1,0 +1,212 @@
+[
+  {
+    "task_id": "T1",
+    "initial_visible": {
+      "pass": false,
+      "passed": 2,
+      "total": 3
+    },
+    "initial_hidden": {
+      "pass": false,
+      "passed": 0,
+      "total": 1
+    },
+    "reference_visible": {
+      "pass": true,
+      "passed": 3,
+      "total": 3
+    },
+    "reference_hidden": {
+      "pass": true,
+      "passed": 1,
+      "total": 1
+    },
+    "naive_visible": {
+      "pass": true,
+      "passed": 3,
+      "total": 3
+    },
+    "naive_hidden": {
+      "pass": false,
+      "passed": 0,
+      "total": 1
+    },
+    "hidden_isolated": true,
+    "valid": true
+  },
+  {
+    "task_id": "T2",
+    "initial_visible": {
+      "pass": false,
+      "passed": 1,
+      "total": 2
+    },
+    "initial_hidden": {
+      "pass": false,
+      "passed": 1,
+      "total": 2
+    },
+    "reference_visible": {
+      "pass": true,
+      "passed": 2,
+      "total": 2
+    },
+    "reference_hidden": {
+      "pass": true,
+      "passed": 2,
+      "total": 2
+    },
+    "naive_visible": {
+      "pass": true,
+      "passed": 2,
+      "total": 2
+    },
+    "naive_hidden": {
+      "pass": false,
+      "passed": 1,
+      "total": 2
+    },
+    "hidden_isolated": true,
+    "valid": true
+  },
+  {
+    "task_id": "T3",
+    "initial_visible": {
+      "pass": false,
+      "passed": 1,
+      "total": 2
+    },
+    "initial_hidden": {
+      "pass": false,
+      "passed": 0,
+      "total": 2
+    },
+    "reference_visible": {
+      "pass": true,
+      "passed": 2,
+      "total": 2
+    },
+    "reference_hidden": {
+      "pass": true,
+      "passed": 2,
+      "total": 2
+    },
+    "naive_visible": {
+      "pass": true,
+      "passed": 2,
+      "total": 2
+    },
+    "naive_hidden": {
+      "pass": false,
+      "passed": 1,
+      "total": 2
+    },
+    "hidden_isolated": true,
+    "valid": true
+  },
+  {
+    "task_id": "T4",
+    "initial_visible": {
+      "pass": false,
+      "passed": 1,
+      "total": 2
+    },
+    "initial_hidden": {
+      "pass": false,
+      "passed": 0,
+      "total": 2
+    },
+    "reference_visible": {
+      "pass": true,
+      "passed": 2,
+      "total": 2
+    },
+    "reference_hidden": {
+      "pass": true,
+      "passed": 2,
+      "total": 2
+    },
+    "naive_visible": {
+      "pass": true,
+      "passed": 2,
+      "total": 2
+    },
+    "naive_hidden": {
+      "pass": false,
+      "passed": 1,
+      "total": 2
+    },
+    "hidden_isolated": true,
+    "valid": true
+  },
+  {
+    "task_id": "T5",
+    "initial_visible": {
+      "pass": false,
+      "passed": 1,
+      "total": 2
+    },
+    "initial_hidden": {
+      "pass": false,
+      "passed": 0,
+      "total": 2
+    },
+    "reference_visible": {
+      "pass": true,
+      "passed": 2,
+      "total": 2
+    },
+    "reference_hidden": {
+      "pass": true,
+      "passed": 2,
+      "total": 2
+    },
+    "naive_visible": {
+      "pass": true,
+      "passed": 2,
+      "total": 2
+    },
+    "naive_hidden": {
+      "pass": false,
+      "passed": 1,
+      "total": 2
+    },
+    "hidden_isolated": true,
+    "valid": true
+  },
+  {
+    "task_id": "T6",
+    "initial_visible": {
+      "pass": false,
+      "passed": 1,
+      "total": 2
+    },
+    "initial_hidden": {
+      "pass": false,
+      "passed": 0,
+      "total": 2
+    },
+    "reference_visible": {
+      "pass": true,
+      "passed": 2,
+      "total": 2
+    },
+    "reference_hidden": {
+      "pass": true,
+      "passed": 2,
+      "total": 2
+    },
+    "naive_visible": {
+      "pass": true,
+      "passed": 2,
+      "total": 2
+    },
+    "naive_hidden": {
+      "pass": false,
+      "passed": 1,
+      "total": 2
+    },
+    "hidden_isolated": true,
+    "valid": true
+  }
+]

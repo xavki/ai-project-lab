@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ai-project-lab"
+version = "0.7.0"
+description = "Provider-agnostic orchestrator of AI software engineering agents"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+keywords = ["ai", "agents", "llm", "orchestrator", "code-generation", "byok"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Software Development :: Code Generators",
+]
+# Runtime uses only the standard library on purpose.
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff", "mypy", "coverage", "pip-audit"]
+
+[project.scripts]
+ai-lab = "ai_lab.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["ai_lab*"]
+
+[tool.setuptools.package-data]
+"ai_lab.ui" = ["static/*"]
+
+# No [tool.pytest.ini_options] here on purpose: pytest runs inside
+# workspace/project must not inherit this project's configuration.
+# Run this project's tests with:  python -m pytest tests

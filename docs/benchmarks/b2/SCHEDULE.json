@@ -1,0 +1,146 @@
+[
+  {
+    "block": 1,
+    "task": "T1",
+    "rep": 2,
+    "arm": "treatment"
+  },
+  {
+    "block": 1,
+    "task": "T1",
+    "rep": 2,
+    "arm": "control"
+  },
+  {
+    "block": 2,
+    "task": "T5",
+    "rep": 2,
+    "arm": "treatment"
+  },
+  {
+    "block": 2,
+    "task": "T5",
+    "rep": 2,
+    "arm": "control"
+  },
+  {
+    "block": 3,
+    "task": "T6",
+    "rep": 2,
+    "arm": "treatment"
+  },
+  {
+    "block": 3,
+    "task": "T6",
+    "rep": 2,
+    "arm": "control"
+  },
+  {
+    "block": 4,
+    "task": "T1",
+    "rep": 1,
+    "arm": "treatment"
+  },
+  {
+    "block": 4,
+    "task": "T1",
+    "rep": 1,
+    "arm": "control"
+  },
+  {
+    "block": 5,
+    "task": "T3",
+    "rep": 2,
+    "arm": "treatment"
+  },
+  {
+    "block": 5,
+    "task": "T3",
+    "rep": 2,
+    "arm": "control"
+  },
+  {
+    "block": 6,
+    "task": "T2",
+    "rep": 2,
+    "arm": "treatment"
+  },
+  {
+    "block": 6,
+    "task": "T2",
+    "rep": 2,
+    "arm": "control"
+  },
+  {
+    "block": 7,
+    "task": "T3",
+    "rep": 1,
+    "arm": "control"
+  },
+  {
+    "block": 7,
+    "task": "T3",
+    "rep": 1,
+    "arm": "treatment"
+  },
+  {
+    "block": 8,
+    "task": "T4",
+    "rep": 2,
+    "arm": "treatment"
+  },
+  {
+    "block": 8,
+    "task": "T4",
+    "rep": 2,
+    "arm": "control"
+  },
+  {
+    "block": 9,
+    "task": "T5",
+    "rep": 1,
+    "arm": "control"
+  },
+  {
+    "block": 9,
+    "task": "T5",
+    "rep": 1,
+    "arm": "treatment"
+  },
+  {
+    "block": 10,
+    "task": "T2",
+    "rep": 1,
+    "arm": "control"
+  },
+  {
+    "block": 10,
+    "task": "T2",
+    "rep": 1,
+    "arm": "treatment"
+  },
+  {
+    "block": 11,
+    "task": "T6",
+    "rep": 1,
+    "arm": "treatment"
+  },
+  {
+    "block": 11,
+    "task": "T6",
+    "rep": 1,
+    "arm": "control"
+  },
+  {
+    "block": 12,
+    "task": "T4",
+    "rep": 1,
+    "arm": "treatment"
+  },
+  {
+    "block": 12,
+    "task": "T4",
+    "rep": 1,
+    "arm": "control"
+  }
+]

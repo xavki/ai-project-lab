@@ -1,0 +1,553 @@
+{
+  "project": "project",
+  "context_mode": "legacy",
+  "phase": "01-foundation-y-verificacion-de-funcionamie",
+  "workspace_files": 12,
+  "diff_chars": 26627,
+  "knowledge": "graphify",
+  "chars_per_token": 4.0,
+  "agents": {
+    "planner": {
+      "system_chars": 2188,
+      "user_chars": 6266,
+      "context_chars": 8454,
+      "messages": 2,
+      "blocks": [
+        {
+          "block": "system:base_prompt",
+          "kind": "instructions:system_prompt",
+          "chars": 1272,
+          "estimated_context_tokens": 318,
+          "es_share": 0.0,
+          "en_share": 0.796,
+          "neutral_share": 0.204
+        },
+        {
+          "block": "system:rules",
+          "kind": "instructions:rules",
+          "chars": 916,
+          "estimated_context_tokens": 229,
+          "es_share": 0.0,
+          "en_share": 0.955,
+          "neutral_share": 0.045
+        },
+        {
+          "block": "user:GOAL:header",
+          "kind": "instructions:scaffolding",
+          "chars": 7,
+          "estimated_context_tokens": 2,
+          "es_share": 0.0,
+          "en_share": 0.0,
+          "neutral_share": 1.0
+        },
+        {
+          "block": "user:GOAL",
+          "kind": "payload:user_goal",
+          "chars": 20,
+          "estimated_context_tokens": 5,
+          "es_share": 0.95,
+          "en_share": 0.0,
+          "neutral_share": 0.05
+        },
+        {
+          "block": "user:EXISTING PROJECT FILES:header",
+          "kind": "instructions:scaffolding",
+          "chars": 25,
+          "estimated_context_tokens": 6,
+          "es_share": 0.0,
+          "en_share": 1.0,
+          "neutral_share": 0.0
+        },
+        {
+          "block": "user:EXISTING PROJECT FILES",
+          "kind": "payload:file_list",
+          "chars": 226,
+          "estimated_context_tokens": 56,
+          "es_share": 0.0,
+          "en_share": 0.164,
+          "neutral_share": 0.836
+        },
+        {
+          "block": "user:STRUCTURE:header",
+          "kind": "instructions:scaffolding",
+          "chars": 12,
+          "estimated_context_tokens": 3,
+          "es_share": 0.0,
+          "en_share": 0.0,
+          "neutral_share": 1.0
+        },
+        {
+          "block": "user:STRUCTURE",
+          "kind": "payload:structure",
+          "chars": 5976,
+          "estimated_context_tokens": 1494,
+          "es_share": 0.362,
+          "en_share": 0.477,
+          "neutral_share": 0.162
+        }
+      ],
+      "estimated_context_tokens": 2114,
+      "by_kind": {
+        "instructions": {
+          "chars": 2232,
+          "share_of_context": 0.264,
+          "estimated_context_tokens": 558,
+          "es_share": 0.0
+        },
+        "payload": {
+          "chars": 6222,
+          "share_of_context": 0.736,
+          "estimated_context_tokens": 1556,
+          "es_share": 0.351
+        }
+      }
+    },
+    "developer": {
+      "system_chars": 11474,
+      "user_chars": 15635,
+      "context_chars": 27109,
+      "messages": 2,
+      "blocks": [
+        {
+          "block": "system:base_prompt",
+          "kind": "instructions:system_prompt",
+          "chars": 1411,
+          "estimated_context_tokens": 353,
+          "es_share": 0.0,
+          "en_share": 0.967,
+          "neutral_share": 0.033
+        },
+        {
+          "block": "system:rules",
+          "kind": "instructions:rules",
+          "chars": 1377,
+          "estimated_context_tokens": 344,
+          "es_share": 0.0,
+          "en_share": 0.964,
+          "neutral_share": 0.036
+        },
+        {
+          "block": "system:skills_and_ecc",
+          "kind": "instructions:skills",
+          "chars": 8686,
+          "estimated_context_tokens": 2172,
+          "es_share": 0.001,
+          "en_share": 0.705,
+          "neutral_share": 0.293
+        },
+        {
+          "block": "user:GOAL:header",
+          "kind": "instructions:scaffolding",
+          "chars": 7,
+          "estimated_context_tokens": 2,
+          "es_share": 0.0,
+          "en_share": 0.0,
+          "neutral_share": 1.0
+        },
+        {
+          "block": "user:GOAL",
+          "kind": "payload:user_goal",
+          "chars": 20,
+          "estimated_context_tokens": 5,
+          "es_share": 0.95,
+          "en_share": 0.0,
+          "neutral_share": 0.05
+        },
+        {
+          "block": "user:CURRENT PHASE:header",
+          "kind": "instructions:scaffolding",
+          "chars": 44,
+          "estimated_context_tokens": 11,
+          "es_share": 0.0,
+          "en_share": 1.0,
+          "neutral_share": 0.0
+        },
+        {
+          "block": "user:CURRENT PHASE",
+          "kind": "generated:plan",
+          "chars": 2671,
+          "estimated_context_tokens": 668,
+          "es_share": 0.963,
+          "en_share": 0.023,
+          "neutral_share": 0.014
+        },
+        {
+          "block": "user:ROADMAP:header",
+          "kind": "instructions:scaffolding",
+          "chars": 10,
+          "estimated_context_tokens": 2,
+          "es_share": 0.0,
+          "en_share": 0.0,
+          "neutral_share": 1.0
+        },
+        {
+          "block": "user:ROADMAP",
+          "kind": "generated:plan",
+          "chars": 134,
+          "estimated_context_tokens": 34,
+          "es_share": 0.993,
+          "en_share": 0.0,
+          "neutral_share": 0.007
+        },
+        {
+          "block": "user:ITERATION:header",
+          "kind": "instructions:scaffolding",
+          "chars": 12,
+          "estimated_context_tokens": 3,
+          "es_share": 0.0,
+          "en_share": 0.0,
+          "neutral_share": 1.0
+        },
+        {
+          "block": "user:ITERATION",
+          "kind": "instructions:scaffolding",
+          "chars": 3,
+          "estimated_context_tokens": 1,
+          "es_share": 0.0,
+          "en_share": 0.0,
+          "neutral_share": 1.0
+        },
+        {
+          "block": "user:PROJECT FILES:header",
+          "kind": "instructions:scaffolding",
+          "chars": 16,
+          "estimated_context_tokens": 4,
+          "es_share": 0.0,
+          "en_share": 1.0,
+          "neutral_share": 0.0
+        },
+        {
+          "block": "user:PROJECT FILES",
+          "kind": "payload:file_list",
+          "chars": 226,
+          "estimated_context_tokens": 56,
+          "es_share": 0.0,
+          "en_share": 0.164,
+          "neutral_share": 0.836
+        },
+        {
+          "block": "user:STRUCTURAL CONTEXT:header",
+          "kind": "instructions:scaffolding",
+          "chars": 32,
+          "estimated_context_tokens": 8,
+          "es_share": 0.0,
+          "en_share": 0.0,
+          "neutral_share": 1.0
+        },
+        {
+          "block": "user:STRUCTURAL CONTEXT",
+          "kind": "payload:structure",
+          "chars": 5978,
+          "estimated_context_tokens": 1494,
+          "es_share": 0.361,
+          "en_share": 0.477,
+          "neutral_share": 0.162
+        },
+        {
+          "block": "user:RELEVANT FILE CONTENTS:header",
+          "kind": "instructions:scaffolding",
+          "chars": 25,
+          "estimated_context_tokens": 6,
+          "es_share": 0.0,
+          "en_share": 1.0,
+          "neutral_share": 0.0
+        },
+        {
+          "block": "user:RELEVANT FILE CONTENTS",
+          "kind": "payload:file_contents",
+          "chars": 6457,
+          "estimated_context_tokens": 1614,
+          "es_share": 0.285,
+          "en_share": 0.242,
+          "neutral_share": 0.473
+        }
+      ],
+      "estimated_context_tokens": 6777,
+      "by_kind": {
+        "instructions": {
+          "chars": 11623,
+          "share_of_context": 0.429,
+          "estimated_context_tokens": 2906,
+          "es_share": 0.001
+        },
+        "payload": {
+          "chars": 12681,
+          "share_of_context": 0.468,
+          "estimated_context_tokens": 3170,
+          "es_share": 0.317
+        },
+        "generated": {
+          "chars": 2805,
+          "share_of_context": 0.103,
+          "estimated_context_tokens": 701,
+          "es_share": 0.964
+        }
+      }
+    },
+    "reviewer": {
+      "system_chars": 11372,
+      "user_chars": 29726,
+      "context_chars": 41098,
+      "messages": 2,
+      "blocks": [
+        {
+          "block": "system:base_prompt",
+          "kind": "instructions:system_prompt",
+          "chars": 1602,
+          "estimated_context_tokens": 400,
+          "es_share": 0.0,
+          "en_share": 0.908,
+          "neutral_share": 0.092
+        },
+        {
+          "block": "system:rules",
+          "kind": "instructions:rules",
+          "chars": 1084,
+          "estimated_context_tokens": 271,
+          "es_share": 0.0,
+          "en_share": 0.968,
+          "neutral_share": 0.032
+        },
+        {
+          "block": "system:skills_and_ecc",
+          "kind": "instructions:skills",
+          "chars": 8686,
+          "estimated_context_tokens": 2172,
+          "es_share": 0.001,
+          "en_share": 0.705,
+          "neutral_share": 0.293
+        },
+        {
+          "block": "user:OVERALL GOAL:header",
+          "kind": "instructions:scaffolding",
+          "chars": 15,
+          "estimated_context_tokens": 4,
+          "es_share": 0.0,
+          "en_share": 0.0,
+          "neutral_share": 1.0
+        },
+        {
+          "block": "user:OVERALL GOAL",
+          "kind": "payload:user_goal",
+          "chars": 20,
+          "estimated_context_tokens": 5,
+          "es_share": 0.95,
+          "en_share": 0.0,
+          "neutral_share": 0.05
+        },
+        {
+          "block": "user:CURRENT PHASE:header",
+          "kind": "instructions:scaffolding",
+          "chars": 71,
+          "estimated_context_tokens": 18,
+          "es_share": 0.0,
+          "en_share": 1.0,
+          "neutral_share": 0.0
+        },
+        {
+          "block": "user:CURRENT PHASE",
+          "kind": "generated:plan",
+          "chars": 2671,
+          "estimated_context_tokens": 668,
+          "es_share": 0.963,
+          "en_share": 0.023,
+          "neutral_share": 0.014
+        },
+        {
+          "block": "user:TEST RESULTS:header",
+          "kind": "instructions:scaffolding",
+          "chars": 15,
+          "estimated_context_tokens": 4,
+          "es_share": 0.0,
+          "en_share": 1.0,
+          "neutral_share": 0.0
+        },
+        {
+          "block": "user:TEST RESULTS",
+          "kind": "payload:tool_output",
+          "chars": 17,
+          "estimated_context_tokens": 4,
+          "es_share": 0.0,
+          "en_share": 0.0,
+          "neutral_share": 1.0
+        },
+        {
+          "block": "user:PROJECT FILES:header",
+          "kind": "instructions:scaffolding",
+          "chars": 16,
+          "estimated_context_tokens": 4,
+          "es_share": 0.0,
+          "en_share": 1.0,
+          "neutral_share": 0.0
+        },
+        {
+          "block": "user:PROJECT FILES",
+          "kind": "payload:file_list",
+          "chars": 226,
+          "estimated_context_tokens": 56,
+          "es_share": 0.0,
+          "en_share": 0.164,
+          "neutral_share": 0.836
+        },
+        {
+          "block": "user:DIFF:header",
+          "kind": "instructions:scaffolding",
+          "chars": 36,
+          "estimated_context_tokens": 9,
+          "es_share": 0.0,
+          "en_share": 1.0,
+          "neutral_share": 0.0
+        },
+        {
+          "block": "user:DIFF",
+          "kind": "payload:diff",
+          "chars": 26639,
+          "estimated_context_tokens": 6660,
+          "es_share": 0.513,
+          "en_share": 0.198,
+          "neutral_share": 0.289
+        }
+      ],
+      "estimated_context_tokens": 10274,
+      "by_kind": {
+        "instructions": {
+          "chars": 11525,
+          "share_of_context": 0.28,
+          "estimated_context_tokens": 2881,
+          "es_share": 0.001
+        },
+        "payload": {
+          "chars": 26902,
+          "share_of_context": 0.655,
+          "estimated_context_tokens": 6726,
+          "es_share": 0.509
+        },
+        "generated": {
+          "chars": 2671,
+          "share_of_context": 0.065,
+          "estimated_context_tokens": 668,
+          "es_share": 0.963
+        }
+      }
+    },
+    "security": {
+      "system_chars": 1936,
+      "user_chars": 29401,
+      "context_chars": 31337,
+      "messages": 2,
+      "blocks": [
+        {
+          "block": "system:base_prompt",
+          "kind": "instructions:system_prompt",
+          "chars": 1511,
+          "estimated_context_tokens": 378,
+          "es_share": 0.0,
+          "en_share": 0.818,
+          "neutral_share": 0.182
+        },
+        {
+          "block": "system:rules",
+          "kind": "instructions:rules",
+          "chars": 425,
+          "estimated_context_tokens": 106,
+          "es_share": 0.0,
+          "en_share": 0.972,
+          "neutral_share": 0.028
+        },
+        {
+          "block": "user:GOAL:header",
+          "kind": "instructions:scaffolding",
+          "chars": 7,
+          "estimated_context_tokens": 2,
+          "es_share": 0.0,
+          "en_share": 0.0,
+          "neutral_share": 1.0
+        },
+        {
+          "block": "user:GOAL",
+          "kind": "payload:user_goal",
+          "chars": 20,
+          "estimated_context_tokens": 5,
+          "es_share": 0.95,
+          "en_share": 0.0,
+          "neutral_share": 0.05
+        },
+        {
+          "block": "user:CURRENT PHASE:header",
+          "kind": "instructions:scaffolding",
+          "chars": 16,
+          "estimated_context_tokens": 4,
+          "es_share": 0.0,
+          "en_share": 1.0,
+          "neutral_share": 0.0
+        },
+        {
+          "block": "user:CURRENT PHASE",
+          "kind": "generated:plan",
+          "chars": 2671,
+          "estimated_context_tokens": 668,
+          "es_share": 0.963,
+          "en_share": 0.023,
+          "neutral_share": 0.014
+        },
+        {
+          "block": "user:STATIC ANALYSIS HINTS:header",
+          "kind": "instructions:scaffolding",
+          "chars": 24,
+          "estimated_context_tokens": 6,
+          "es_share": 0.0,
+          "en_share": 0.0,
+          "neutral_share": 1.0
+        },
+        {
+          "block": "user:STATIC ANALYSIS HINTS",
+          "kind": "payload:tool_output",
+          "chars": 8,
+          "estimated_context_tokens": 2,
+          "es_share": 0.0,
+          "en_share": 0.0,
+          "neutral_share": 1.0
+        },
+        {
+          "block": "user:DIFF TO AUDIT:header",
+          "kind": "instructions:scaffolding",
+          "chars": 16,
+          "estimated_context_tokens": 4,
+          "es_share": 0.0,
+          "en_share": 1.0,
+          "neutral_share": 0.0
+        },
+        {
+          "block": "user:DIFF TO AUDIT",
+          "kind": "payload:diff",
+          "chars": 26639,
+          "estimated_context_tokens": 6660,
+          "es_share": 0.513,
+          "en_share": 0.198,
+          "neutral_share": 0.289
+        }
+      ],
+      "estimated_context_tokens": 7834,
+      "by_kind": {
+        "instructions": {
+          "chars": 1999,
+          "share_of_context": 0.064,
+          "estimated_context_tokens": 500,
+          "es_share": 0.0
+        },
+        "payload": {
+          "chars": 26667,
+          "share_of_context": 0.851,
+          "estimated_context_tokens": 6667,
+          "es_share": 0.513
+        },
+        "generated": {
+          "chars": 2671,
+          "share_of_context": 0.085,
+          "estimated_context_tokens": 668,
+          "es_share": 0.963
+        }
+      }
+    }
+  }
+}

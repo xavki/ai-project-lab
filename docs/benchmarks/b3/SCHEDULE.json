@@ -1,0 +1,14 @@
+[
+  {"run_id": "b3_run_01", "task_id": "T1", "arm": "CONTROL", "seed": 20261007},
+  {"run_id": "b3_run_02", "task_id": "T1", "arm": "TREATMENT", "seed": 20261007},
+  {"run_id": "b3_run_03", "task_id": "T2", "arm": "CONTROL", "seed": 20261007},
+  {"run_id": "b3_run_04", "task_id": "T2", "arm": "TREATMENT", "seed": 20261007},
+  {"run_id": "b3_run_05", "task_id": "T3", "arm": "CONTROL", "seed": 20261007},
+  {"run_id": "b3_run_06", "task_id": "T3", "arm": "TREATMENT", "seed": 20261007},
+  {"run_id": "b3_run_07", "task_id": "T4", "arm": "CONTROL", "seed": 20261007},
+  {"run_id": "b3_run_08", "task_id": "T4", "arm": "TREATMENT", "seed": 20261007},
+  {"run_id": "b3_run_09", "task_id": "T5", "arm": "CONTROL", "seed": 20261007},
+  {"run_id": "b3_run_10", "task_id": "T5", "arm": "TREATMENT", "seed": 20261007},
+  {"run_id": "b3_run_11", "task_id": "T6", "arm": "CONTROL", "seed": 20261007},
+  {"run_id": "b3_run_12", "task_id": "T6", "arm": "TREATMENT", "seed": 20261007}
+]

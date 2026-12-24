@@ -1,0 +1,47 @@
+### storage.py
+class StorageSyncError(Exception):
+    pass
+
+
+class FileStorage:
+    def __init__(self) -> None:
+        self.fail_next: bool = False
+        self.data: dict[str, str] = {}
+
+    def write_batch(self, items: dict[str, str]) -> None:
+        if self.fail_next:
+            self.fail_next = False
+            raise IOError("Disk write error")
+        self.data.update(items)
+
+
+### store.py
+from storage import FileStorage, StorageSyncError
+
+
+class StateStore:
+    def __init__(self, storage: FileStorage) -> None:
+        self.storage = storage
+        self.items: dict[str, str] = {}
+
+    def set_item(self, key: str, value: str) -> None:
+        self.items[key] = value
+
+    def get_item(self, key: str) -> str | None:
+        return self.items.get(key)
+
+    def commit_batch(self, new_items: dict[str, str]) -> None:
+        # Snapshot so a failed write restores the exact previous state, including
+        # overwritten values and keys the batch would have added.
+        batch = dict(new_items)
+        snapshot = dict(self.items)
+        self.items.update(batch)
+        try:
+            self.storage.write_batch(batch)
+        except BaseException as e:
+            # Restore in place so external references to self.items stay valid.
+            self.items.clear()
+            self.items.update(snapshot)
+            if not isinstance(e, Exception):
+                raise
+            raise StorageSyncError("Failed to write batch to storage") from e

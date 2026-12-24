@@ -1,0 +1,35 @@
+--- B3 Safety Check ---
+GROQ_API_KEY: <redacted> (len redacted) from .env
+GEMINI_FREE_API_KEY: <redacted> (len redacted) from .env
+PASS groq qwen/qwen3.8-27b: 0.19s, finish stop, model qwen/qwen3.8-27b
+PASS gemini-free gemini-3.8-flash: 5.88s, finish STOP, model gemini-3.8-flash
+PASS claude CLI 2.1.283 (Claude Code): real invocation with the frozen options, model claude-opus-5-5
+--- Safety Check PASSED ---
+freeze commit: c3ce036cadf77f3b892bcb7fb60308553a8e8d5d
+0/12 runs in the ledger; Claude CLI invocations used: 0/12
+[b3_run_01] CONTROL T1
+  recorded: visible True, hidden 1.00, escalated False, Claude 1/12
+[b3_run_02] TREATMENT T1
+  recorded: visible True, hidden 1.00, escalated False, Claude 1/12
+[b3_run_03] CONTROL T2
+  recorded: visible True, hidden 1.00, escalated False, Claude 2/12
+[b3_run_04] TREATMENT T2
+  recorded: visible True, hidden 1.00, escalated True, Claude 3/12
+[b3_run_05] CONTROL T3
+  recorded: visible True, hidden 1.00, escalated False, Claude 4/12
+[b3_run_06] TREATMENT T3
+  recorded: visible True, hidden 1.00, escalated True, Claude 5/12
+[b3_run_07] CONTROL T4
+  recorded: visible True, hidden 1.00, escalated False, Claude 6/12
+[b3_run_08] TREATMENT T4
+  recorded: visible True, hidden 1.00, escalated True, Claude 7/12
+[b3_run_09] CONTROL T5
+  recorded: visible True, hidden 1.00, escalated False, Claude 8/12
+[b3_run_10] TREATMENT T5
+  recorded: visible True, hidden 1.00, escalated True, Claude 9/12
+[b3_run_11] CONTROL T6
+  recorded: visible True, hidden 1.00, escalated False, Claude 10/12
+[b3_run_12] TREATMENT T6
+  recorded: visible True, hidden 1.00, escalated False, Claude 10/12
+--- B3 campaign finished ---
+harness exit=0

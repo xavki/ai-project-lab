@@ -1,0 +1,1 @@
+Make user schema migration idempotent per project/SPEC.md

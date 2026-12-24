@@ -1,0 +1,45 @@
+SUMMARY: implement Inventory.release and keep reservations in one place
+<<<FILE: inventory.py
+"""Stock reservations of the warehouse."""
+
+
+class OutOfStock(Exception):
+    """Not enough available units to reserve."""
+
+
+class Inventory:
+    def __init__(self, stock: dict[str, int]):
+        self.available = dict(stock)          # sku -> units that can still be reserved
+        self.reservations: dict[int, tuple[str, int]] = {}
+        self._next_id = 1
+
+    def _reserved(self, sku: str) -> int:
+        return sum(q for s, q in self.reservations.values() if s == sku)
+
+    def reserve(self, sku: str, quantity: int) -> int:
+        """Reserve `quantity` units of `sku` and return the reservation id.
+
+        - quantity must be a positive integer (ValueError otherwise);
+        - unknown sku: KeyError;
+        - not enough available units: OutOfStock, and nothing changes;
+        - the reserved units are no longer available.
+        """
+        if not isinstance(quantity, int) or isinstance(quantity, bool) or quantity <= 0:
+            raise ValueError(f"invalid quantity: {quantity!r}")
+        if sku not in self.available:
+            raise KeyError(sku)
+        if self.available[sku] - self._reserved(sku) < quantity:
+            raise OutOfStock(f"{sku}: not enough units, {quantity} requested")
+        reservation_id = self._next_id
+        self._next_id += 1
+        self.reservations[reservation_id] = (sku, quantity)
+        return reservation_id
+
+    def release(self, reservation_id: int) -> None:
+        """Cancel a reservation: its units become available again.
+
+        Unknown or already released reservation: KeyError.
+        """
+        sku, quantity = self.reservations.pop(reservation_id)
+        self.available[sku] += quantity
+FILE>>>

@@ -1,0 +1,1 @@
+Fix financial calculation per project/SPEC.md

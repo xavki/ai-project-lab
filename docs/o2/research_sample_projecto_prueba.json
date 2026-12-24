@@ -1,0 +1,90 @@
+{
+  "schema_version": 2,
+  "summary": "Phase 04 adds daily tasks and reminders on top of the FastAPI + SQLite app. Persistence lives in app/db.py (init_db applies simple migrations), the REST layer in app/api/, reminder rules in app/services/reminders.py and the UI in static/js/.",
+  "observed": {
+    "files": [
+      "app/db.py",
+      "app/services/reminders.py",
+      "app/api/reminders.py",
+      "app/api/tasks.py",
+      "app/main.py",
+      "static/js/app.js",
+      "app/notifications.py"
+    ],
+    "symbols": [
+      {
+        "symbol": "init_db",
+        "file": "app/db.py",
+        "kind": "function"
+      },
+      {
+        "symbol": "create_app",
+        "file": "app/main.py",
+        "kind": "function"
+      }
+    ],
+    "dependencies": [
+      "fastapi",
+      "pydantic",
+      "pytest"
+    ],
+    "architecture": [
+      {
+        "from": "app/main.py",
+        "to": "app/db.py",
+        "relation": "imports"
+      }
+    ],
+    "evidence": [
+      {
+        "file": "app/db.py",
+        "start_line": 60,
+        "end_line": 61,
+        "quote": "def init_db(db_path: str) -> None:\n    \"\"\"Create the database file, its tables and apply simple migrations.\"\"\"",
+        "claim": "schema changes for tasks/reminders go through init_db"
+      },
+      {
+        "file": "app/main.py",
+        "start_line": 32,
+        "end_line": 32,
+        "quote": "def create_app(settings: Optional[Settings] = None, clock: Optional[Clock] = None) -> FastAPI:",
+        "claim": "the clock is injectable: reminder tests should pass a fake clock"
+      },
+      {
+        "file": "app/services/reminders.py",
+        "start_line": 22,
+        "end_line": 23,
+        "quote": "def validate_minutes_before(values: Sequence[int]) -> List[int]:",
+        "claim": "reminder offsets are validated here"
+      },
+      {
+        "file": "app/services/reminders.py",
+        "start_line": 90,
+        "end_line": 92,
+        "quote": "def send_email_notification(reminder):",
+        "claim": "INVENTED on purpose: must be rejected by the verifier"
+      }
+    ]
+  },
+  "inferred": {
+    "architecture": [
+      "app factory create_app(settings, clock) with an injectable clock",
+      "repository/service split: app/repository.py for SQL, app/services/ for rules",
+      "frontend modules are pure functions tested with node"
+    ],
+    "dependencies": [
+      "sqlite3 (stdlib)"
+    ],
+    "risks": [
+      "reminder offsets are validated in two places (schemas and service)",
+      "init_db migrations are ad-hoc: new columns need an explicit migration",
+      "time handling uses naive datetimes; tests must inject the clock"
+    ]
+  },
+  "unknown": [
+    "Could not determine whether reminders are delivered by e-mail."
+  ],
+  "questions": [
+    "Should reminders for completed tasks be suppressed?"
+  ]
+}
