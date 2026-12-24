@@ -20,7 +20,7 @@
 ## Arquitectura
 
 ```mermaid
-flowchart LR
+flowchart TD
     U["CLI · Web UI · MCP"] --> O[Orquestador]
     O --> P[Planner]
     P -->|fases y criterios| D[Developer]
