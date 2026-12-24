@@ -55,7 +55,7 @@ Después pídeselo en lenguaje natural dentro de Claude Code, por ejemplo:
 - *«¿Cómo va el proyecto tienda?»*, que usa `get_status`.
 - *«Enséñame el informe final de tienda»*, que usa `get_report`.
 
-Para Gemini CLI, consulta la sección MCP del README.
+Para Gemini CLI, consulta la [sección MCP del manual de referencia](REFERENCIA.md#servidor-mcp-dar-prompts-desde-claude-code-o-gemini-cli).
 
 El resto de esta guía explica lo mismo desde la terminal.
 

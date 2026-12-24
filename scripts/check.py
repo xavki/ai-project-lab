@@ -7,7 +7,7 @@ Exit codes:
     0  PASS             tests pass and ruff/mypy counts are <= the baseline in docs/AUDIT.md
     1  FAIL             tests failing, or lint/typecheck debt grew
     2  SETUP INCOMPLETE a required tool (pytest, ruff, mypy) is not installed in THIS interpreter;
-                        nothing was judged. Prepare the dev environment (see README) and run again.
+                        nothing was judged. Prepare the dev environment (see CONTRIBUTING.md) and run again.
 """
 
 from __future__ import annotations

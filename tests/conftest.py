@@ -50,23 +50,31 @@ def settings(lab_home: Path):
 needs_git = pytest.mark.skipif(shutil.which("git") is None, reason="git not installed")
 
 
-def _docker_available() -> bool:
+def _docker_skip_reason() -> str | None:
+    """Why the real Docker tests cannot run here, or None if they can."""
     import subprocess
-    if shutil.which("docker") is None:
-        return False
-    try:
-        return subprocess.run(["docker", "info"], capture_output=True, timeout=20, check=False).returncode == 0
-    except (OSError, subprocess.TimeoutExpired):
-        return False
+    from ai_lab.execution.sandbox import DEFAULT_IMAGE
+
+    def ok(*args: str) -> bool:
+        try:
+            return subprocess.run(["docker", *args], capture_output=True, timeout=20, check=False).returncode == 0
+        except (OSError, subprocess.TimeoutExpired):
+            return False
+
+    if shutil.which("docker") is None or not ok("info"):
+        return "Docker is not installed or its daemon is not running"
+    if not ok("image", "inspect", DEFAULT_IMAGE):
+        return f"image {DEFAULT_IMAGE} is not built: run `python -m ai_lab sandbox build`"
+    return None
 
 
 def pytest_configure(config):
-    config.addinivalue_line("markers", "docker: requires a working Docker daemon")
+    config.addinivalue_line("markers", "docker: requires a working Docker daemon and the sandbox image")
 
 
 def pytest_collection_modifyitems(config, items):
-    if any("docker" in item.keywords for item in items) and not _docker_available():
-        skip = pytest.mark.skip(reason="Docker is not installed or its daemon is not running")
-        for item in items:
-            if "docker" in item.keywords:
-                item.add_marker(skip)
+    docker_items = [item for item in items if "docker" in item.keywords]
+    reason = _docker_skip_reason() if docker_items else None
+    if reason:
+        for item in docker_items:
+            item.add_marker(pytest.mark.skip(reason=reason))

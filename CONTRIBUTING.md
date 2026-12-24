@@ -1,5 +1,7 @@
 # Contribuir
 
+> El proyecto está finalizado y el repositorio, archivado: no acepta issues ni pull requests. Puedes hacer un fork bajo la licencia MIT; estas son las normas que siguió el desarrollo.
+
 1. Instala el proyecto en modo editable con las dependencias de desarrollo:
 
    ```bash

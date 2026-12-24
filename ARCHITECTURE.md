@@ -32,7 +32,15 @@ ai_lab/
 │   ├── rtk.py              # RtkOptimizer: `rtk rewrite` validado + detección de fallos en su formato
 │   └── claude/everything_claude_code.py  # lectura opcional de skills y reglas por lenguaje de ECC
 ├── skills/                 # SkillRegistry (frontmatter, selección por triggers) + Guidance (nativo ⊕ ECC)
-├── security/scanner.py     # escáner estático determinista (secretos, APIs peligrosas) → Finding
+├── security/
+│   ├── scanner.py          # escáner estático determinista (secretos, APIs peligrosas) → Finding
+│   ├── dependencies.py     # pip-audit / npm audit con línea base por fase
+│   └── severity.py         # normalización de severidades
+├── evaluation/             # EvaluationEngine: PASS / FAIL / SKIPPED / UNAVAILABLE por comprobación (modo sombra por defecto)
+├── tools/                  # herramientas de solo lectura para el Developer y su protocolo (opcional)
+├── editing/patches.py      # edición por bloques buscar/reemplazar con sha256 (opcional)
+├── capabilities/           # capacidades auxiliares con Ollama (opcionales, desactivadas)
+├── mcp_client.py           # cliente MCP por stdio para herramientas externas (opcional)
 ├── ui/                     # ai-lab ui: servidor HTTP stdlib, LabUI → ProjectView, RunManager por proyecto
 ├── mcp_server.py           # ai-lab mcp: JSON-RPC por stdio sobre la misma capa LabUI/ProjectView
 ├── projects.py             # proyectos: nombres, rutas (workspace/state/logs), registro de repos externos

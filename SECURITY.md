@@ -111,11 +111,11 @@ Reglas de bloqueo:
 - `GitManager` no tiene métodos de push, reset ni clean.
 - Los commits usan `--no-verify` para que ningún hook ejecute código fuera de la política.
 
-## Límites conocidos (Fase 1)
+## Límites conocidos
 
 - El aislamiento es **a nivel de proceso**. El código que genera el agente y que ejecutan los tests (por ejemplo `pytest`) corre con los permisos de tu usuario. **No es una frontera de seguridad contra código malicioso.** Para objetivos no confiables, ejecuta AI Project Lab dentro de una VM, de WSL2 o de un contenedor. Para aislamiento real usa `SANDBOX_BACKEND=docker`.
 - `NETWORK_ENABLED=false` controla los comandos de instalación, pero no impide que el código generado abra conexiones.
 
 ## Reportar un problema
 
-Abre un issue sin incluir secretos. Si afecta a credenciales, contacta en privado con el mantenedor.
+El proyecto está finalizado y archivado: no recibe parches de seguridad ni admite issues nuevos. Si reutilizas parte del código, revisa los límites anteriores y haz tu propia evaluación antes de usarlo con entradas no confiables.
